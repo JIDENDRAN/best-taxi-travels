@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/munnar.webp';
 
 const MaduraiToMunnarTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToMunnarTaxi = () => {
     {
       heading: 'Madurai to Munnar Taxi & Kerala Hill Station Tour Cabs',
       content: `
-        <p>Escape into the rolling tea gardens, mist-capped peaks, and refreshing mountain air with <strong>Madurai Best Travels Madurai to Munnar taxi service</strong>. The road distance is approximately <strong>170 km</strong> and takes about <strong>4.5 to 5 hours</strong> via <strong>Theni, Bodinayakanur, and the scenic Bodi Mettu Ghats</strong>.</p>
+        <p>Escape into the rolling tea gardens, mist-capped peaks, and refreshing mountain air with <strong>MADURAI BEST TAXI TRAVEL Madurai to Munnar taxi service</strong>. The road distance is approximately <strong>170 km</strong> and takes about <strong>4.5 to 5 hours</strong> via <strong>Theni, Bodinayakanur, and the scenic Bodi Mettu Ghats</strong>.</p>
         <p>Munnar is South India's premier hill station, located at 1,600 meters above sea level in the Western Ghats. Our expert hill-trained chauffeurs navigate the winding mountain hair-pin turns with exceptional safety and ease, allowing you to immerse yourself in the lush scenery.</p>
       `
     },

@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiOutstationTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiOutstationTaxi = () => {
     {
       heading: 'Premium Outstation Taxi Service from Madurai Across South India',
       content: `
-        <p>Planning an outstation journey from Madurai? <strong>Madurai Best Travels</strong> delivers dependable, comfortable, and affordable outstation cab services to any destination across Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh.</p>
+        <p>Planning an outstation journey from Madurai? <strong>MADURAI BEST TAXI TRAVEL</strong> delivers dependable, comfortable, and affordable outstation cab services to any destination across Tamil Nadu, Kerala, Karnataka, and Andhra Pradesh.</p>
         <p>Whether you need a one-way outstation cab drop, a multi-day family holiday round-trip, or an urgent business commute, our fleet of sanitized AC sedans, Innova Crysta SUVs, and Tempo Travellers ensures a smooth and relaxing travel experience without stress.</p>
       `
     },
@@ -48,7 +48,7 @@ const MaduraiOutstationTaxi = () => {
     },
     {
       q: 'What is the contact number to book an outstation taxi in Madurai?',
-      a: 'You can call or WhatsApp Madurai Best Travels 24/7 at +91 63807 07938 for instant outstation quotes, vehicle availability, and quick reservations.'
+      a: 'You can call or WhatsApp MADURAI BEST TAXI TRAVEL 24/7 at +91 63807 07938 for instant outstation quotes, vehicle availability, and quick reservations.'
     },
     {
       q: 'Can we stop for sightseeing or food along the highway?',

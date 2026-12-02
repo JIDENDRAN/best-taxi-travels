@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiOneWayTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiOneWayTaxi = () => {
     {
       heading: 'Affordable One Way Taxi & Drop Cabs from Madurai',
       content: `
-        <p>Why pay double the fare for a two-way round trip when you only need to travel in one direction? With <strong>Madurai Best Travels One Way Taxi</strong> service, you pay solely for the distance travelled to your drop location — saving up to 40% on intercity cab travel.</p>
+        <p>Why pay double the fare for a two-way round trip when you only need to travel in one direction? With <strong>MADURAI BEST TAXI TRAVEL One Way Taxi</strong> service, you pay solely for the distance travelled to your drop location — saving up to 40% on intercity cab travel.</p>
         <p>Our one-way drop cabs are ideal for airport transfers, train connections, college joinings, hospital visits, family relocations, or sudden official meetings across Tamil Nadu, Karnataka, and Kerala.</p>
       `
     },
@@ -24,7 +24,7 @@ const MaduraiOneWayTaxi = () => {
       `
     },
     {
-      heading: 'Benefits of Booking One Way Cabs with Madurai Best Travels',
+      heading: 'Benefits of Booking One Way Cabs with MADURAI BEST TAXI TRAVEL',
       content: `
         <ul class="list-disc pl-5 space-y-2 mt-4">
           <li><strong>Zero Return Fare:</strong> You are charged strictly for your one-way distance with no hidden return tolls or empty return penalties — ensuring genuine <em>affordable one way cab rates from Madurai</em>.</li>

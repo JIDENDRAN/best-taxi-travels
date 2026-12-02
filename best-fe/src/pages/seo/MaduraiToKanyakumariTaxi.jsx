@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/kanyakumari.webp';
 
 const MaduraiToKanyakumariTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToKanyakumariTaxi = () => {
     {
       heading: 'Madurai to Kanyakumari Taxi & Outstation Cab Service',
       content: `
-        <p>Journey from the historic temple city of Madurai to the southernmost tip of mainland India with <strong>Madurai Best Travels Madurai to Kanyakumari taxi service</strong>. The road distance between Madurai and Kanyakumari is approximately <strong>245 km</strong> and takes about <strong>4.5 to 5 hours</strong> via the smooth four-lane <strong>NH44 (North-South Corridor)</strong>.</p>
+        <p>Journey from the historic temple city of Madurai to the southernmost tip of mainland India with <strong>MADURAI BEST TAXI TRAVEL Madurai to Kanyakumari taxi service</strong>. The road distance between Madurai and Kanyakumari is approximately <strong>245 km</strong> and takes about <strong>4.5 to 5 hours</strong> via the smooth four-lane <strong>NH44 (North-South Corridor)</strong>.</p>
         <p>Whether you require a one-way transfer, a same-day return trip to witness the sunset, or a 2-day sightseeing tour, our clean AC cabs and experienced highway chauffeurs guarantee an effortless and pleasant ride.</p>
       `
     },
@@ -23,7 +23,7 @@ const MaduraiToKanyakumariTaxi = () => {
       `
     },
     {
-      heading: 'Why Book Your Kanyakumari Cab with Madurai Best Travels?',
+      heading: 'Why Book Your Kanyakumari Cab with MADURAI BEST TAXI TRAVEL?',
       content: `
         <ul class="list-disc pl-5 space-y-2 mt-4">
           <li><strong>Smooth Expressway Cruising:</strong> Direct travel along NH44 passing through Virudhunagar, Sattur, Kovilpatti, and Tirunelveli.</li>

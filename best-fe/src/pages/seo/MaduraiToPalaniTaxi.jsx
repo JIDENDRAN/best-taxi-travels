@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiToPalaniTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToPalaniTaxi = () => {
     {
       heading: 'Madurai to Palani Murugan Temple Taxi & Pilgrimage Cabs',
       content: `
-        <p>Embark on a sacred pilgrimage to the third abode of Lord Murugan (Arupadai Veedu) with <strong>Madurai Best Travels Madurai to Palani taxi service</strong>. The road distance from Madurai to Palani is approximately <strong>115 km</strong> and takes about <strong>2.5 hours</strong> via <strong>NH83</strong> passing through Dindigul and Oddanchatram.</p>
+        <p>Embark on a sacred pilgrimage to the third abode of Lord Murugan (Arupadai Veedu) with <strong>MADURAI BEST TAXI TRAVEL Madurai to Palani taxi service</strong>. The road distance from Madurai to Palani is approximately <strong>115 km</strong> and takes about <strong>2.5 hours</strong> via <strong>NH83</strong> passing through Dindigul and Oddanchatram.</p>
         <p>Whether you are planning a same-day darshan, tonsure (mudi kanikkai) ceremony for a newborn child, or carrying Kavadi during Thai Poosam or Panguni Uthiram festivals, our clean AC cabs and helpful drivers ensure a serene and punctual pilgrimage.</p>
       `
     },
@@ -22,7 +22,7 @@ const MaduraiToPalaniTaxi = () => {
       `
     },
     {
-      heading: 'Why Pilgrims Prefer Madurai Best Travels for Palani Trips',
+      heading: 'Why Pilgrims Prefer MADURAI BEST TAXI TRAVEL for Palani Trips',
       content: `
         <ul class="list-disc pl-5 space-y-2 mt-4">
           <li><strong>Early Morning Pickup:</strong> Drivers ready as early as 4:00 AM to help you attend early Vishwaroopa Darshan or morning Puja.</li>

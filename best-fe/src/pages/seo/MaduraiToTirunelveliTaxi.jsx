@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiToTirunelveliTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToTirunelveliTaxi = () => {
     {
       heading: 'Madurai to Tirunelveli Taxi & Outstation Cab Booking',
       content: `
-        <p>Book a smooth, punctual, and comfortable cab from Madurai to Tirunelveli with <strong>Madurai Best Travels</strong>. The distance is approximately <strong>160 km</strong> and takes around <strong>2.5 to 3 hours</strong> via the world-class four-lane <strong>NH44 (North-South Expressway Corridor)</strong> passing Virudhunagar, Sattur, and Kovilpatti.</p>
+        <p>Book a smooth, punctual, and comfortable cab from Madurai to Tirunelveli with <strong>MADURAI BEST TAXI TRAVEL</strong>. The distance is approximately <strong>160 km</strong> and takes around <strong>2.5 to 3 hours</strong> via the world-class four-lane <strong>NH44 (North-South Expressway Corridor)</strong> passing Virudhunagar, Sattur, and Kovilpatti.</p>
         <p>Whether you are visiting family, attending a temple festival at Nellaiappar Temple, or heading onward to Tenkasi, Courtallam waterfalls, or Tiruchendur, our AC taxis provide the most reliable transit.</p>
       `
     },

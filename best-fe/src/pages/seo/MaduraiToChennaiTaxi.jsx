@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiToChennaiTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToChennaiTaxi = () => {
     {
       heading: 'Madurai to Chennai Taxi Service – Express Intercity Cab Drops',
       content: `
-        <p>Need a hassle-free, door-to-door cab from Madurai to Chennai? <strong>Madurai Best Travels</strong> delivers premium one-way and round-trip taxi services between Madurai and the state capital Chennai. The journey spans approximately <strong>460 km</strong> and takes around <strong>7 to 8 hours</strong> via the well-maintained <strong>NH38 / Grand Southern Trunk (GST) Road</strong> through Trichy, Villupuram, and Chengalpattu.</p>
+        <p>Need a hassle-free, door-to-door cab from Madurai to Chennai? <strong>MADURAI BEST TAXI TRAVEL</strong> delivers premium one-way and round-trip taxi services between Madurai and the state capital Chennai. The journey spans approximately <strong>460 km</strong> and takes around <strong>7 to 8 hours</strong> via the well-maintained <strong>NH38 / Grand Southern Trunk (GST) Road</strong> through Trichy, Villupuram, and Chengalpattu.</p>
         <p>Skip the crowded trains, ticket waitlists, and bus transfers. With our private chauffeur-driven AC cabs, travel in relaxed comfort with the flexibility to take breaks whenever you desire.</p>
       `
     },

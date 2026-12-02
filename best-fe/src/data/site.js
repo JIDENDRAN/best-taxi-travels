@@ -22,8 +22,8 @@ import T17 from '../assets/opt/traveller-17.webp';
 import T20 from '../assets/opt/traveller-20.webp';
 
 export const SITE = {
-  name: 'Madurai Best Travels',
-  shortName: 'Madurai Best',
+  name: 'MADURAI BEST TAXI TRAVEL',
+  shortName: 'MADURAI BEST',
   phoneDisplay: '+91 63807 07938',
   phoneHref: 'tel:+916380707938',
   whatsappNumber: '916380707938',

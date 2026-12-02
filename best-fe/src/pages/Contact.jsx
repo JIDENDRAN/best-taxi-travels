@@ -20,7 +20,7 @@ const validate = (f) => {
 const Contact = () => {
   const [form, setForm] = useState(EMPTY);
   const [errors, setErrors] = useState({});
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle');
 
   const onChange = (e) => {
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -39,7 +39,6 @@ const Contact = () => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          // the contacts table has no subject column, so keep it with the message
           message: form.subject.trim() ? `[${form.subject.trim()}] ${form.message.trim()}` : form.message.trim(),
         }),
       });
@@ -62,138 +61,133 @@ const Contact = () => {
   const err = (name) => (errors[name] ? <p id={`ct-${name}-err`} className="field-error" role="alert">{errors[name]}</p> : null);
 
   const channels = [
-    { icon: Phone, label: 'Call 24/7', value: SITE.phoneDisplay, href: SITE.phoneHref, tone: 'bg-gold-100 text-forest-700' },
-    { icon: MessageCircle, label: 'WhatsApp', value: 'Chat with the desk', href: SITE.whatsappHref, external: true, tone: 'bg-leaf-500 text-white' },
-    { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}`, tone: 'bg-forest-50 text-forest-700' },
+    { icon: Phone, label: 'Call 24/7', value: SITE.phoneDisplay, href: SITE.phoneHref, tone: 'bg-forest-700 text-gold-300' },
+    { icon: MessageCircle, label: 'WhatsApp Desk', value: 'Instant chat & fare quote', href: SITE.whatsappHref, external: true, tone: 'bg-leaf-500 text-white' },
+    { icon: Mail, label: 'Email', value: SITE.email, href: `mailto:${SITE.email}`, tone: 'bg-ink-950 text-white' },
   ];
 
   return (
     <>
       <PageHero
-        eyebrow="Madurai Best Travels — 24/7 Booking Desk"
-        title="Contact Us & Book a Taxi in Madurai"
-        intro="Instant cab quotes, advance taxi booking, airport transfers, and outstation trips across South India. Call, WhatsApp, or request an online fare quote 24 hours a day."
+        eyebrow={`${SITE.name} — 24/7 Booking Desk`}
+        title="Contact Us & Book a Taxi"
+        intro="Instant cab quotes, advance taxi booking, airport transfers, and outstation trips across South India."
         image={Hero}
         crumbs={['Contact']}
       />
 
-      {/* Channel strip */}
+      {/* Quick Channels */}
       <section className="border-b border-sand-200 bg-white">
         <div className="container-x grid md:grid-cols-3 gap-4 py-8">
           {channels.map((c) => (
             <a key={c.label} href={c.href} {...(c.external ? { target: '_blank', rel: 'noreferrer' } : {})} className="group card card-hover p-5 flex items-center gap-4">
-              <span className={`w-12 h-12 grid place-items-center border border-sand-200 rounded-[14px] shrink-0 ${c.tone}`}><c.icon className="w-5 h-5" aria-hidden /></span>
-              <span className="min-w-0 flex-1">
-                <span className="block text-xs font-semibold text-ink-500">{c.label}</span>
-                <span className="block font-bold text-ink-950 break-all">{c.value}</span>
+              <span className={`w-12 h-12 grid place-items-center rounded-2xl shrink-0 ${c.tone}`}>
+                <c.icon className="w-5 h-5" aria-hidden />
               </span>
-              <ArrowUpRight className="w-5 h-5 shrink-0 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
+              <span className="min-w-0 flex-1">
+                <span className="block font-mono text-[11px] font-bold uppercase tracking-wider text-ink-500">{c.label}</span>
+                <span className="block font-display font-bold text-ink-950 break-all mt-0.5">{c.value}</span>
+              </span>
+              <ArrowUpRight className="w-5 h-5 shrink-0 text-gold-600 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden />
             </a>
           ))}
         </div>
       </section>
 
-      <section className="py-16 sm:py-20">
-        <div className="container-x grid lg:grid-cols-[1fr_1.4fr] gap-10 lg:gap-16 items-start">
-          <div className="lg:sticky lg:top-28">
-            <p className="eyebrow">Direct Taxi Booking</p>
-            <h2 className="h-display text-3xl sm:text-4xl text-ink-950 mt-2">Get a Fast Fare Quote</h2>
-            <p className="text-ink-600 mt-3 text-sm leading-relaxed">
-              Looking for a reliable cab in Madurai? Whether you need an early morning Madurai Airport taxi, railway station pickup, local temple sightseeing, or outstation cabs to Rameswaram and Kodaikanal, our team is at your service 24/7.
+      <section className="py-16 sm:py-20 bg-sand-50">
+        <div className="container-x grid lg:grid-cols-[1fr_1.35fr] gap-10 lg:gap-14 items-start">
+          {/* Dark Obsidian Dispatch Info Card */}
+          <div className="lg:sticky lg:top-28 rounded-3xl bg-ink-950 text-white p-7 sm:p-9 border border-white/10 shadow-[var(--shadow-panel)]">
+            <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">Direct Taxi Dispatch</p>
+            <h2 className="h-display text-2xl sm:text-3xl mt-2">Palanganatham Head Office</h2>
+            <p className="text-ink-300 mt-3 text-sm leading-relaxed">
+              Need an early morning Madurai Airport (IXM) cab, railway station pickup, local temple sightseeing, or outstation tour? Reach our desk anytime.
             </p>
 
-            <div className="mt-6 p-5 rounded-2xl bg-forest-50 border border-forest-200 space-y-2.5 text-xs sm:text-sm text-forest-950">
-              <p><strong>Primary Office:</strong> {SITE.addressLines.join(', ')}</p>
-              <p><strong>24 Hours Call Taxi Number:</strong> <a href={SITE.phoneHref} className="font-bold underline text-forest-800">{SITE.phoneDisplay}</a></p>
-              <p><strong>WhatsApp Support:</strong> <a href={SITE.whatsappHref} target="_blank" rel="noreferrer" className="font-bold underline text-forest-800">+91 63807 07938</a></p>
-              <p><strong>Service Modes:</strong> Same Day Taxi Booking, Advance Reservation, One-Way Drop Cabs, Round-Trip Tour Packages.</p>
-            </div>
-
-            <div className="mt-6 border border-sand-200 rounded-[14px] bg-white divide-y divide-sand-200">
-              <div className="p-4 flex gap-4">
-                <MapPin className="w-5 h-5 mt-0.5 shrink-0 text-forest-700" aria-hidden />
+            <div className="mt-8 space-y-5 pt-6 border-t border-white/10 text-sm">
+              <div className="flex gap-3.5">
+                <MapPin className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" aria-hidden />
                 <div>
-                  <p className="text-xs font-semibold text-ink-500">Office</p>
-                  <address className="not-italic font-semibold text-ink-900 leading-relaxed mt-0.5">{SITE.addressLines.map((l) => <span key={l} className="block">{l}</span>)}</address>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-ink-400">Address</p>
+                  <address className="not-italic text-sand-100 mt-1 leading-relaxed">
+                    {SITE.addressLines.map((l) => <span key={l} className="block">{l}</span>)}
+                  </address>
                 </div>
               </div>
-              <div className="p-4 flex gap-4">
-                <Clock className="w-5 h-5 mt-0.5 shrink-0 text-forest-700" aria-hidden />
+              <div className="flex gap-3.5">
+                <Clock className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" aria-hidden />
                 <div>
-                  <p className="text-xs font-semibold text-ink-500">Hours</p>
-                  <p className="font-semibold text-ink-900 mt-0.5">Open 24 hours · 7 days a week</p>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-ink-400">Hours</p>
+                  <p className="text-sand-100 mt-1">Open 24 hours, 7 days a week</p>
+                </div>
+              </div>
+              <div className="flex gap-3.5">
+                <Phone className="w-5 h-5 text-gold-400 shrink-0 mt-0.5" aria-hidden />
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-wider text-ink-400">24/7 Helpline</p>
+                  <a href={SITE.phoneHref} className="font-mono font-bold text-lg text-gold-300 hover:underline mt-0.5 block">
+                    {SITE.phoneDisplay}
+                  </a>
                 </div>
               </div>
             </div>
           </div>
 
-          <div className="card overflow-hidden">
-            <div className="bg-forest-700 text-white px-6 py-3.5 text-sm font-semibold">Enquiry form · we reply quickly</div>
-            <div className="p-6 sm:p-9">
-              {status === 'sent' ? (
-                <div className="py-10 text-center" role="status">
-                  <CheckCircle2 className="w-14 h-14 text-leaf-500 mx-auto" aria-hidden />
-                  <h2 className="h-display text-4xl text-ink-950 mt-5">Message received</h2>
-                  <p className="text-ink-600 mt-3 max-w-md mx-auto">Thank you for contacting us. Our team will get back to you shortly on the number you shared.</p>
-                  <button type="button" onClick={() => setStatus('idle')} className="btn btn-outline mt-8">Send another message</button>
-                </div>
-              ) : (
-                <form onSubmit={submit} noValidate className="grid sm:grid-cols-2 gap-5">
+          {/* Inquiry Form */}
+          <div className="card p-6 sm:p-10">
+            <p className="eyebrow">Send a Message</p>
+            <h2 className="h-display text-2xl sm:text-3xl text-ink-950 mt-2">Request a Callback or Fare Quote</h2>
+            <p className="text-sm text-ink-600 mt-1">We typically reply within 10 minutes.</p>
+
+            {status === 'sent' ? (
+              <div className="mt-8 p-6 rounded-2xl bg-forest-50 border border-forest-100 text-center">
+                <CheckCircle2 className="w-10 h-10 text-forest-700 mx-auto" />
+                <h3 className="font-display font-bold text-xl text-ink-950 mt-3">Message Received!</h3>
+                <p className="text-sm text-ink-600 mt-1">Our Madurai dispatch team will call or WhatsApp you shortly.</p>
+                <button type="button" onClick={() => setStatus('idle')} className="btn btn-outline mt-5">Send Another Inquiry</button>
+              </div>
+            ) : (
+              <form onSubmit={submit} className="mt-7 space-y-4" noValidate>
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
-                    <label htmlFor="ct-name" className="field-label">Your name *</label>
-                    <input type="text" autoComplete="name" className="field" placeholder="Full name" {...field('name')} />
+                    <label htmlFor="ct-name" className="field-label">Full Name *</label>
+                    <input {...field('name')} className="field" placeholder="Your name" />
                     {err('name')}
                   </div>
                   <div>
-                    <label htmlFor="ct-phone" className="field-label">Phone number *</label>
-                    <input type="tel" inputMode="tel" autoComplete="tel" className="field" placeholder="10-digit mobile" {...field('phone')} />
+                    <label htmlFor="ct-phone" className="field-label">Mobile / WhatsApp Number *</label>
+                    <input {...field('phone')} type="tel" className="field" placeholder="+91 98765 43210" />
                     {err('phone')}
                   </div>
+                </div>
+                <div className="grid sm:grid-cols-2 gap-4">
                   <div>
                     <label htmlFor="ct-email" className="field-label">Email (optional)</label>
-                    <input type="email" autoComplete="email" className="field" placeholder="you@example.com" {...field('email')} />
+                    <input {...field('email')} type="email" className="field" placeholder="you@example.com" />
                     {err('email')}
                   </div>
                   <div>
-                    <label htmlFor="ct-subject" className="field-label">Destination / subject</label>
-                    <input type="text" className="field" placeholder="e.g. Madurai to Kodaikanal, 3 days" {...field('subject')} />
+                    <label htmlFor="ct-subject" className="field-label">Trip Type / Route</label>
+                    <input {...field('subject')} className="field" placeholder="e.g. Madurai to Rameswaram" />
                   </div>
-                  <div className="sm:col-span-2">
-                    <label htmlFor="ct-message" className="field-label">Trip details *</label>
-                    <textarea rows={5} className="field resize-y" placeholder="Pickup date and place, number of travellers, preferred vehicle…" {...field('message')} />
-                    {err('message')}
-                  </div>
-                  {status === 'error' && (
-                    <p className="sm:col-span-2 rounded-[14px] border border-orange-200 bg-orange-50 p-3.5 text-sm text-ink-900" role="alert">
-                      We couldn't send your message. Please try again, or reach us on <a className="font-bold underline" href={SITE.whatsappHref} target="_blank" rel="noreferrer">WhatsApp</a> / <a className="font-bold underline" href={SITE.phoneHref}>{SITE.phoneDisplay}</a>.
-                    </p>
-                  )}
-                  <div className="sm:col-span-2 flex flex-col sm:flex-row sm:items-center gap-4 justify-between pt-2">
-                    <p className="text-xs text-ink-500">We use your details only to respond to this enquiry.</p>
-                    <button type="submit" disabled={status === 'sending'} className="btn btn-primary">
-                      {status === 'sending' ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending…</> : <>Send message <Send className="w-4 h-4" /></>}
-                    </button>
-                  </div>
-                </form>
-              )}
-            </div>
-          </div>
-        </div>
-      </section>
+                </div>
+                <div>
+                  <label htmlFor="ct-message" className="field-label">Trip Details *</label>
+                  <textarea {...field('message')} rows={4} className="field !py-3" placeholder="Pickup date, number of passengers, places you want to visit..." />
+                  {err('message')}
+                </div>
 
-      <section className="pb-16 sm:pb-24">
-        <div className="container-x">
-          <div className="border border-sand-200 rounded-[22px] overflow-hidden h-[320px] sm:h-[420px] shadow-[var(--shadow-soft)]">
-            <iframe
-              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15720.59736881774!2d78.0934!3d9.9056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3b00c582b1189633%3A0xdc955b7264f63933!2sPalanganatham%2C%20Madurai%2C%20Tamil%20Nadu!5e0!3m2!1sen!2sin!4v1700000000000!5m2!1sen!2sin"
-              width="100%"
-              height="100%"
-              style={{ border: 0 }}
-              allowFullScreen
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-              title="Map showing our office in Palanganatham, Madurai"
-            />
+                {status === 'error' && (
+                  <p className="text-sm font-semibold text-signal-red" role="alert">
+                    Could not submit online right now. Please call {SITE.phoneDisplay} or message us on WhatsApp.
+                  </p>
+                )}
+
+                <button type="submit" disabled={status === 'sending'} className="btn btn-primary w-full sm:w-auto">
+                  {status === 'sending' ? <><Loader2 className="w-4 h-4 animate-spin" /> Sending...</> : <><Send className="w-4 h-4" /> Send Inquiry</>}
+                </button>
+              </form>
+            )}
           </div>
         </div>
       </section>

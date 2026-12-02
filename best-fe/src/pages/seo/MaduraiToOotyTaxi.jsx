@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/ooty.webp';
 
 const MaduraiToOotyTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToOotyTaxi = () => {
     {
       heading: 'Madurai to Ooty Taxi & Nilgiris Hill Tour Cabs',
       content: `
-        <p>Travel from Madurai to the "Queen of Hill Stations" with <strong>Madurai Best Travels Madurai to Ooty taxi service</strong>. The road distance is approximately <strong>290 km</strong> and takes about <strong>6.5 to 7 hours</strong> via <strong>Dindigul, Karur / Dharapuram, Coimbatore, Mettupalayam, and the famous Nilgiri Ghat Road</strong>.</p>
+        <p>Travel from Madurai to the "Queen of Hill Stations" with <strong>MADURAI BEST TAXI TRAVEL Madurai to Ooty taxi service</strong>. The road distance is approximately <strong>290 km</strong> and takes about <strong>6.5 to 7 hours</strong> via <strong>Dindigul, Karur / Dharapuram, Coimbatore, Mettupalayam, and the famous Nilgiri Ghat Road</strong>.</p>
         <p>Ooty (Udhagamandalam) captivates travelers with British colonial charm, eucalyptus-scented forests, botanical gardens, and the UNESCO heritage Nilgiri Mountain Railway. Our chauffeur-driven cabs offer a smooth, safe, and panoramic journey up the hills.</p>
       `
     },

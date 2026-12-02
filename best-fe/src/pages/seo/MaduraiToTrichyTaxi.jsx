@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiToTrichyTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToTrichyTaxi = () => {
     {
       heading: 'Madurai to Trichy Taxi & Airport Transfer Cabs',
       content: `
-        <p>Looking for a dependable cab from Madurai to Tiruchirappalli (Trichy)? <strong>Madurai Best Travels</strong> offers seamless, round-the-clock taxi services between Madurai and Trichy. Covering a distance of approximately <strong>135 km</strong> in just <strong>2 to 2.5 hours</strong> via the well-paved <strong>NH38 (Madurai–Trichy Highway)</strong>.</p>
+        <p>Looking for a dependable cab from Madurai to Tiruchirappalli (Trichy)? <strong>MADURAI BEST TAXI TRAVEL</strong> offers seamless, round-the-clock taxi services between Madurai and Trichy. Covering a distance of approximately <strong>135 km</strong> in just <strong>2 to 2.5 hours</strong> via the well-paved <strong>NH38 (Madurai–Trichy Highway)</strong>.</p>
         <p>Whether you need an urgent airport drop at Trichy International Airport (TRZ), a spiritual pilgrimage to Sri Ranganathaswamy Temple at Srirangam, or an executive business visit, our punctual cabs provide the fastest and most convenient travel.</p>
       `
     },

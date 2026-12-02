@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/thanjavur.webp';
 
 const MaduraiToThanjavurTaxi = () => {
@@ -6,7 +6,7 @@ const MaduraiToThanjavurTaxi = () => {
     {
       heading: 'Madurai to Thanjavur Taxi & Heritage Tour Cabs',
       content: `
-        <p>Travel from Madurai to the historic imperial capital of the Chola Empire with <strong>Madurai Best Travels Madurai to Thanjavur taxi service</strong>. The road distance is approximately <strong>190 km</strong> and takes about <strong>3.5 hours</strong> via <strong>NH383 / NH83</strong> through Melur, Pudukkottai, or Trichy.</p>
+        <p>Travel from Madurai to the historic imperial capital of the Chola Empire with <strong>MADURAI BEST TAXI TRAVEL Madurai to Thanjavur taxi service</strong>. The road distance is approximately <strong>190 km</strong> and takes about <strong>3.5 hours</strong> via <strong>NH383 / NH83</strong> through Melur, Pudukkottai, or Trichy.</p>
         <p>Thanjavur is the cradle of classical South Indian art, Carnatic music, bronze metallurgy, and UNESCO World Heritage architecture. Our chauffeur-driven AC cabs make your pilgrimage and heritage tour informative, comfortable, and memorable.</p>
       `
     },

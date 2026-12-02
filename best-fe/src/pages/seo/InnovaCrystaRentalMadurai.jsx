@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const InnovaCrystaRentalMadurai = () => {
@@ -6,7 +6,7 @@ const InnovaCrystaRentalMadurai = () => {
     {
       heading: 'Luxury Toyota Innova Crysta Rental in Madurai',
       content: `
-        <p>When premium comfort, highway safety, and spacious luxury are top priorities, nothing compares to the <strong>Toyota Innova Crysta</strong>. At <strong>Madurai Best Travels</strong>, we maintain a fleet of immaculate 7-seater and 8-seater Innova Crysta vehicles available for local hire, airport transfers, corporate delegations, and outstation holiday tours.</p>
+        <p>When premium comfort, highway safety, and spacious luxury are top priorities, nothing compares to the <strong>Toyota Innova Crysta</strong>. At <strong>MADURAI BEST TAXI TRAVEL</strong>, we maintain a fleet of immaculate 7-seater and 8-seater Innova Crysta vehicles available for local hire, airport transfers, corporate delegations, and outstation holiday tours.</p>
         <p>Whether embarking on long highway stretches to Rameswaram and Kanyakumari or negotiating the winding ghat climbs of Kodaikanal and Munnar, the Innova Crysta guarantees unmatched ride smoothness, whisper-quiet cabin insulation, and supreme passenger comfort.</p>
       `
     },

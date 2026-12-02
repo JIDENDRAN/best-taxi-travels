@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const FamilyTourPackagesMadurai = () => {
@@ -6,7 +6,7 @@ const FamilyTourPackagesMadurai = () => {
     {
       heading: 'Memorable South India Family Holiday Tour Packages from Madurai',
       content: `
-        <p>Travelling with family requires careful planning, spacious vehicles, child-friendly stops, and elderly care. At <strong>Madurai Best Travels</strong>, we design customized <strong>Family Tour Packages from Madurai</strong> combining holy temple darshans, mist-clad hill stations, tranquil Kerala backwaters, and pristine coastal beaches.</p>
+        <p>Travelling with family requires careful planning, spacious vehicles, child-friendly stops, and elderly care. At <strong>MADURAI BEST TAXI TRAVEL</strong>, we design customized <strong>Family Tour Packages from Madurai</strong> combining holy temple darshans, mist-clad hill stations, tranquil Kerala backwaters, and pristine coastal beaches.</p>
         <p>Whether you are a nuclear family of 4, a multigenerational group with grandparents, or a joint family gathering, we have the ideal fleet of Swift Dzire, Innova Crysta, and 12-to-18 seater Tempo Travellers with dedicated, courteous drivers who treat your family like their own.</p>
       `
     },

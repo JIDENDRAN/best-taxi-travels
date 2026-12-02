@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiRoundTripTaxi = () => {
@@ -6,12 +6,12 @@ const MaduraiRoundTripTaxi = () => {
     {
       heading: 'Comfortable & Flexible Round Trip Cabs from Madurai',
       content: `
-        <p>Planning a holiday, pilgrimage tour, or multi-day family circuit starting from Madurai? <strong>Madurai Best Travels Round Trip Taxi</strong> service offers the ultimate flexibility, comfort, and peace of mind with a dedicated vehicle and driver at your disposal throughout your itinerary.</p>
+        <p>Planning a holiday, pilgrimage tour, or multi-day family circuit starting from Madurai? <strong>MADURAI BEST TAXI TRAVEL Round Trip Taxi</strong> service offers the ultimate flexibility, comfort, and peace of mind with a dedicated vehicle and driver at your disposal throughout your itinerary.</p>
         <p>From weekend getaways to Kodaikanal or Munnar, to spiritual circuits covering Rameswaram, Kanyakumari, Tiruchendur, and Thanjavur, our round-trip packages let you travel at your own pace without the rush of public schedules.</p>
       `
     },
     {
-      heading: 'Why Madurai Best Travels is the Preferred Round Trip Partner',
+      heading: 'Why MADURAI BEST TAXI TRAVEL is the Preferred Round Trip Partner',
       content: `
         <ul class="list-disc pl-5 space-y-2 mt-4">
           <li><strong>Same Chauffeur Throughout the Journey:</strong> You travel with a polite, experienced, background-verified chauffeur who knows your itinerary and assists with luggage, route advice, and local tips.</li>

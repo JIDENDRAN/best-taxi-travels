@@ -10,10 +10,10 @@ import { DESTINATIONS } from '../data/site';
 import { durationDays } from '../utils/format';
 
 const DURATIONS = [
-  { id: '', label: 'Any length' },
-  { id: '1', label: '1 day' },
-  { id: '2-3', label: '2–3 days' },
-  { id: '4+', label: '4+ days' },
+  { id: '', label: 'Any Duration' },
+  { id: '1', label: '1 Day' },
+  { id: '2-3', label: '2–3 Days' },
+  { id: '4+', label: '4+ Days' },
 ];
 
 const Packages = () => {
@@ -54,23 +54,31 @@ const Packages = () => {
   return (
     <>
       <PageHero
-        eyebrow="Tour packages"
-        title="Tour packages across Tamil Nadu & Kerala"
-        intro="Temple circuits, hill-station escapes and coastal getaways — each one adjustable to your dates, group size and pace."
+        eyebrow="Tour Packages"
+        title="South India Tour Packages"
+        intro="Temple circuits, hill-station escapes, and coastal getaways — each one adjustable to your dates, group size, and pace."
         image={Hero}
         pills={['Private AC vehicle', 'Local driver', 'Fully customisable']}
         crumbs={['Tour packages']}
       />
 
-      {/* Filter rail */}
-      <div className="sticky top-[68px] lg:top-[74px] z-30 bg-white/95 backdrop-blur border-b border-sand-200">
-        <div className="container-x py-3 flex flex-col lg:flex-row gap-3 lg:items-center">
+      {/* Filter Bar */}
+      <div className="sticky top-[72px] lg:top-[78px] z-30 bg-white/95 backdrop-blur-md border-b border-sand-200">
+        <div className="container-x py-3.5 flex flex-col lg:flex-row gap-3 lg:items-center">
           <div className="relative lg:w-80">
-            <Search className="w-4 h-4 text-ink-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden />
+            <Search className="w-4 h-4 text-ink-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden />
             <label htmlFor="pkg-search" className="sr-only">Search packages</label>
-            <input id="pkg-search" type="search" value={q} onChange={(e) => update('q', e.target.value)} placeholder="Search a place or temple" className="field !pl-9 !min-h-11" />
+            <input
+              id="pkg-search"
+              type="search"
+              value={q}
+              onChange={(e) => update('q', e.target.value)}
+              placeholder="Search place or temple..."
+              className="field !pl-10 !min-h-10"
+            />
           </div>
-          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 lg:flex-1 py-1" role="group" aria-label="Filter by destination">
+
+          <div className="flex gap-2 overflow-x-auto no-scrollbar -mx-4 px-4 lg:mx-0 lg:px-0 lg:flex-1 py-0.5" role="group" aria-label="Filter by destination">
             {chips.map((c) => {
               const active = q.toLowerCase() === c.query.toLowerCase();
               return (
@@ -79,29 +87,42 @@ const Packages = () => {
                   type="button"
                   onClick={() => update('q', active ? '' : c.query)}
                   aria-pressed={active}
-                  className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold border cursor-pointer transition-colors ${active ? 'bg-forest-700 text-white border-forest-700' : 'bg-white text-ink-700 border-sand-200 hover:border-forest-700'}`}
+                  className={`shrink-0 px-3.5 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                    active ? 'bg-forest-700 text-white border-forest-700' : 'bg-sand-50 text-ink-700 border-sand-200 hover:border-forest-700'
+                  }`}
                 >
                   {c.name}
                 </button>
               );
             })}
           </div>
-          <label htmlFor="pkg-days" className="sr-only">Trip length</label>
-          <select id="pkg-days" value={dur} onChange={(e) => update('days', e.target.value)} className="field !min-h-11 lg:w-44">
-            {DURATIONS.map((d) => <option key={d.id} value={d.id}>{d.label}</option>)}
-          </select>
+
+          <div className="flex gap-1.5 shrink-0">
+            {DURATIONS.map((d) => (
+              <button
+                key={d.id}
+                type="button"
+                onClick={() => update('days', d.id)}
+                className={`px-3 py-1.5 rounded-full text-xs font-bold border cursor-pointer transition-colors ${
+                  dur === d.id ? 'bg-ink-950 text-gold-300 border-ink-950' : 'bg-white text-ink-700 border-sand-200 hover:border-ink-950'
+                }`}
+              >
+                {d.label}
+              </button>
+            ))}
+          </div>
         </div>
       </div>
 
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-16 bg-sand-50">
         <div className="container-x">
           {!loading && (
             <div className="flex flex-wrap items-center gap-4 mb-8" aria-live="polite">
-              <p className="text-sm font-semibold text-ink-600">
-                {filtered.length} {filtered.length === 1 ? 'package' : 'packages'}{q && <> · “{q}”</>}
+              <p className="font-mono text-xs uppercase tracking-wider font-bold text-ink-600">
+                Showing {filtered.length} {filtered.length === 1 ? 'package' : 'packages'}{q && <> · “{q}”</>}
               </p>
               {(q || dur) && (
-                <button type="button" onClick={() => setParams({}, { replace: true })} className="text-sm font-semibold inline-flex items-center gap-1 text-forest-700 hover:underline cursor-pointer">
+                <button type="button" onClick={() => setParams({}, { replace: true })} className="text-xs font-bold inline-flex items-center gap-1 text-forest-700 hover:underline cursor-pointer">
                   <X className="w-3.5 h-3.5" aria-hidden /> Clear filters
                 </button>
               )}
@@ -109,23 +130,31 @@ const Packages = () => {
           )}
 
           {loading ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">{Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-[280px]" />)}</div>
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+              {Array.from({ length: 8 }).map((_, i) => <Skeleton key={i} className="h-[290px]" />)}
+            </div>
           ) : filtered.length > 0 ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
-              {filtered.map((p, i) => <Reveal key={p.id} delay={(i % 4) * 0.04}><PackageCard pkg={p} /></Reveal>)}
+              {filtered.map((p, i) => (
+                <Reveal key={p.id} delay={(i % 4) * 0.04}>
+                  <PackageCard pkg={p} />
+                </Reveal>
+              ))}
             </div>
           ) : (
             <div className="card p-10 text-center max-w-xl mx-auto">
               <Compass className="w-10 h-10 mx-auto text-gold-500" aria-hidden />
-              <h2 className="h-display text-3xl text-ink-950 mt-4">{error ? "Couldn't load packages right now" : 'No package for that yet'}</h2>
-              <p className="text-ink-600 mt-3">We plan custom itineraries every day. Tell us where you'd like to go{q ? ` — ${q} included` : ''} and we'll build the trip around it.</p>
-              <button type="button" onClick={() => openBooking({ toLocation: q })} className="btn btn-primary mt-6">Plan a custom trip</button>
+              <h2 className="h-display text-2xl text-ink-950 mt-4">
+                {error ? "Couldn't load packages right now" : 'No package matches that filter'}
+              </h2>
+              <p className="text-ink-600 mt-3">Tell us where you'd like to go and we'll craft a custom itinerary for your dates.</p>
+              <button type="button" onClick={() => openBooking()} className="btn btn-primary mt-6">Request Custom Plan</button>
             </div>
           )}
         </div>
       </section>
 
-      <CtaBand title="Don't see your perfect trip?" text="Tell us the places, dates and group size — we'll put together a custom itinerary and a clear quote." />
+      <CtaBand />
     </>
   );
 };

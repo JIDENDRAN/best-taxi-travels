@@ -25,35 +25,35 @@ const AppContent = () => {
   // Dynamic Route Titles
   useEffect(() => {
     const routeTitles = {
-      '/': 'Madurai Best Travels | Best Taxi Service in Madurai & Outstation Cabs',
-      '/about': 'About Us | Madurai Best Travels | Trusted Cab Operator in Palanganatham',
-      '/vehicles': 'Our Fleet - Innova Crysta, Etios & Tempo Travellers | Madurai Best Travels',
-      '/packages': 'South India Tour Packages | Madurai Best Travels',
-      '/gallery': 'Travel Memories & Fleet Gallery | Madurai Best Travels',
-      '/contact': 'Contact Us 24/7 | Madurai Best Travels | Palanganatham, Madurai',
-      '/privacy-policy': 'Privacy Policy | Madurai Best Travels',
-      '/terms-and-conditions': 'Terms & Conditions | Madurai Best Travels',
-      '/blog': 'Travel Guides & Tips | Madurai Best Travels',
-      '/madurai-taxi-service': 'Madurai Taxi Service & 24/7 Cab Booking | Madurai Best Travels',
-      '/madurai-airport-taxi': 'Madurai Airport Taxi & Transfers | Madurai Best Travels',
-      '/madurai-tour-packages': 'Best Madurai Tour Packages | Madurai Best Travels',
-      '/madurai-to-rameswaram-taxi': 'Madurai to Rameswaram Taxi & Cabs | Madurai Best Travels',
-      '/madurai-to-kodaikanal-taxi': 'Madurai to Kodaikanal Taxi Service | Madurai Best Travels',
-      '/tempo-traveller-rental-madurai': 'Tempo Traveller Rental in Madurai | Madurai Best Travels',
-      '/madurai-outstation-taxi': 'Madurai Outstation Taxi Service | One-Way & Round Trip Cabs',
-      '/madurai-local-sightseeing': 'Madurai Local Sightseeing Taxi | Meenakshi Temple & City Tours',
-      '/madurai-one-way-taxi': 'Madurai One Way Taxi & Drop Cabs | Save on Return Fare',
-      '/madurai-round-trip-taxi': 'Madurai Round Trip Taxi & Holiday Tour Cabs',
-      '/innova-crysta-rental-madurai': 'Innova Crysta Rental in Madurai | 7 Seater Luxury Taxi',
-      '/family-tour-packages-madurai': 'Family Tour Packages from Madurai | South India Holidays',
-      '/madurai-to-kanyakumari-taxi': 'Madurai to Kanyakumari Taxi Service | Express NH44 Cabs',
-      '/madurai-to-thanjavur-taxi': 'Madurai to Thanjavur Taxi Service | Big Temple Cabs',
-      '/madurai-to-trichy-taxi': 'Madurai to Trichy Taxi Service | Airport & Srirangam Cabs',
-      '/madurai-to-chennai-taxi': 'Madurai to Chennai Taxi Service | Express GST Road Cabs',
-      '/madurai-to-tirunelveli-taxi': 'Madurai to Tirunelveli Taxi Service | Express NH44 Cabs',
-      '/madurai-to-palani-taxi': 'Madurai to Palani Taxi Service | Murugan Temple Pilgrimage Cabs',
-      '/madurai-to-munnar-taxi': 'Madurai to Munnar Taxi Service | Kerala Hill Station Cabs',
-      '/madurai-to-ooty-taxi': 'Madurai to Ooty Taxi Service | Nilgiris Hill Tour Cabs'
+      '/': 'MADURAI BEST TAXI TRAVEL | Best Taxi Service in Madurai & Outstation Cabs',
+      '/about': 'About Us | MADURAI BEST TAXI TRAVEL | Trusted Cab Operator in Palanganatham',
+      '/vehicles': 'Our Fleet - Innova Crysta, Etios & Tempo Travellers | MADURAI BEST TAXI TRAVEL',
+      '/packages': 'South India Tour Packages | MADURAI BEST TAXI TRAVEL',
+      '/gallery': 'Travel Memories & Fleet Gallery | MADURAI BEST TAXI TRAVEL',
+      '/contact': 'Contact Us 24/7 | MADURAI BEST TAXI TRAVEL | Palanganatham, Madurai',
+      '/privacy-policy': 'Privacy Policy | MADURAI BEST TAXI TRAVEL',
+      '/terms-and-conditions': 'Terms & Conditions | MADURAI BEST TAXI TRAVEL',
+      '/blog': 'Travel Guides & Tips | MADURAI BEST TAXI TRAVEL',
+      '/madurai-taxi-service': 'Madurai Taxi Service & 24/7 Cab Booking | MADURAI BEST TAXI TRAVEL',
+      '/madurai-airport-taxi': 'Madurai Airport Taxi & Transfers | MADURAI BEST TAXI TRAVEL',
+      '/madurai-tour-packages': 'Best Madurai Tour Packages | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-rameswaram-taxi': 'Madurai to Rameswaram Taxi & Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-kodaikanal-taxi': 'Madurai to Kodaikanal Taxi Service | MADURAI BEST TAXI TRAVEL',
+      '/tempo-traveller-rental-madurai': 'Tempo Traveller Rental in Madurai | MADURAI BEST TAXI TRAVEL',
+      '/madurai-outstation-taxi': 'Madurai Outstation Taxi Service | One-Way & Round Trip Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-local-sightseeing': 'Madurai Local Sightseeing Taxi | Meenakshi Temple & City Tours | MADURAI BEST TAXI TRAVEL',
+      '/madurai-one-way-taxi': 'Madurai One Way Taxi & Drop Cabs | Save on Return Fare | MADURAI BEST TAXI TRAVEL',
+      '/madurai-round-trip-taxi': 'Madurai Round Trip Taxi & Holiday Tour Cabs | MADURAI BEST TAXI TRAVEL',
+      '/innova-crysta-rental-madurai': 'Innova Crysta Rental in Madurai | 7 Seater Luxury Taxi | MADURAI BEST TAXI TRAVEL',
+      '/family-tour-packages-madurai': 'Family Tour Packages from Madurai | South India Holidays | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-kanyakumari-taxi': 'Madurai to Kanyakumari Taxi Service | Express NH44 Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-thanjavur-taxi': 'Madurai to Thanjavur Taxi Service | Big Temple Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-trichy-taxi': 'Madurai to Trichy Taxi Service | Airport & Srirangam Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-chennai-taxi': 'Madurai to Chennai Taxi Service | Express GST Road Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-tirunelveli-taxi': 'Madurai to Tirunelveli Taxi Service | Express NH44 Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-palani-taxi': 'Madurai to Palani Taxi Service | Murugan Temple Pilgrimage Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-munnar-taxi': 'Madurai to Munnar Taxi Service | Kerala Hill Station Cabs | MADURAI BEST TAXI TRAVEL',
+      '/madurai-to-ooty-taxi': 'Madurai to Ooty Taxi Service | Nilgiris Hill Tour Cabs | MADURAI BEST TAXI TRAVEL'
     };
 
     if (location.pathname.startsWith('/blog/')) {
@@ -62,7 +62,7 @@ const AppContent = () => {
         .split('-')
         .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
         .join(' ');
-      document.title = `${formattedTitle} | Madurai Best Travels`;
+      document.title = `${formattedTitle} | MADURAI BEST TAXI TRAVEL`;
     } else {
       document.title = routeTitles[location.pathname] || routeTitles['/'];
     }

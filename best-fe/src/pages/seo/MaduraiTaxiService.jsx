@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/hero-south-india.webp';
 
 const MaduraiTaxiService = () => {
@@ -6,7 +6,7 @@ const MaduraiTaxiService = () => {
     {
       heading: 'Reliable and Affordable Taxi Service in Madurai',
       content: `
-        <p>When you are looking for the best <strong>Madurai taxi service</strong>, Madurai Best Travels stands out as the most trusted choice. We offer a diverse fleet of well-maintained vehicles, professional drivers, and an unwavering commitment to your safety and comfort.</p>
+        <p>When you are looking for the best <strong>Madurai taxi service</strong>, MADURAI BEST TAXI TRAVEL stands out as the most trusted choice. We offer a diverse fleet of well-maintained vehicles, professional drivers, and an unwavering commitment to your safety and comfort.</p>
         <p>Whether you need a quick drop within the city, a full day of local sightseeing, or a long-distance outstation trip across South India, our comprehensive cab booking services are tailored to meet all your travel requirements at highly competitive prices.</p>
       `
     },
@@ -57,10 +57,10 @@ const MaduraiTaxiService = () => {
   const faqs = [
     {
       q: 'Which is the best taxi service in Madurai for family and outstation trips?',
-      a: 'Madurai Best Travels is rated among the top and most trusted travels in Madurai with a 5.0 Google rating. We offer verified chauffeurs, clean AC vehicles (Dzire, Innova Crysta, Tempo Traveller), transparent per-km billing, and 24/7 customer support.'
+      a: 'MADURAI BEST TAXI TRAVEL is rated among the top and most trusted travels in Madurai with a 5.0 Google rating. We offer verified chauffeurs, clean AC vehicles (Dzire, Innova Crysta, Tempo Traveller), transparent per-km billing, and 24/7 customer support.'
     },
     {
-      q: 'How can I book a call taxi in Madurai with Madurai Best Travels?',
+      q: 'How can I book a call taxi in Madurai with MADURAI BEST TAXI TRAVEL?',
       a: 'You can book instantly by calling our 24/7 booking line at +91 63807 07938, messaging us on WhatsApp, or using our simple online booking form. We confirm vehicle availability within minutes.'
     },
     {

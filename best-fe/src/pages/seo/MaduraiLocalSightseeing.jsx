@@ -1,4 +1,4 @@
-import SEOLandingPage from '../../components/SEOLandingPage';
+﻿import SEOLandingPage from '../../components/SEOLandingPage';
 import HeroBg from '../../assets/opt/meenakshi-wide.webp';
 
 const MaduraiLocalSightseeing = () => {
@@ -6,7 +6,7 @@ const MaduraiLocalSightseeing = () => {
     {
       heading: 'Discover the Cultural Capital with Madurai Local Sightseeing Cabs',
       content: `
-        <p>Madurai, celebrated as "Thoonga Nagaram" (the city that never sleeps), boasts over 2,500 years of glorious Tamil heritage, legendary temples, and magnificent Dravidian architecture. With <strong>Madurai Best Travels</strong> local sightseeing taxi packages, explore every iconic landmark in air-conditioned comfort without haggling with autos or searching for parking.</p>
+        <p>Madurai, celebrated as "Thoonga Nagaram" (the city that never sleeps), boasts over 2,500 years of glorious Tamil heritage, legendary temples, and magnificent Dravidian architecture. With <strong>MADURAI BEST TAXI TRAVEL</strong> local sightseeing taxi packages, explore every iconic landmark in air-conditioned comfort without haggling with autos or searching for parking.</p>
         <p>We offer flexible <strong>half-day (4 Hours / 40 KM)</strong> and <strong>full-day (8 Hours / 80 KM)</strong> local car rental packages designed specifically for families, pilgrims, solo travellers, and photography enthusiasts.</p>
       `
     },
@@ -25,7 +25,7 @@ const MaduraiLocalSightseeing = () => {
       `
     },
     {
-      heading: 'Why Rent a Local Sightseeing Cab with Madurai Best Travels?',
+      heading: 'Why Rent a Local Sightseeing Cab with MADURAI BEST TAXI TRAVEL?',
       content: `
         <p>Navigating the bustling, narrow lanes of Old Madurai can be challenging in public transit. Our drivers are born-and-raised Madurai locals who know the fastest routes, parking zones, temple darshan timings, and authentic food joints serving traditional Madurai Jigarthanda, Bun Parotta, and Kari Dosai.</p>
       `

@@ -1,4 +1,4 @@
-import Meenakshi from '../assets/opt/meenakshi.webp';
+﻿import Meenakshi from '../assets/opt/meenakshi.webp';
 import Rameswaram from '../assets/opt/rameswaram.webp';
 import Kodaikanal from '../assets/opt/kodaikanal.webp';
 import Kanyakumari from '../assets/opt/kanyakumari.webp';
@@ -15,7 +15,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Best Places to Visit in Madurai | Top Tourist Attractions & City Guide',
     metaDescription: 'Explore the top places to visit in Madurai including Meenakshi Amman Temple, Thirumalai Nayakkar Mahal, Alagar Kovil, and Gandhi Museum with local travel tips.',
     category: 'Local Sightseeing',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-01-15',
     readTime: '6 min read',
     heroImage: Meenakshi,
@@ -53,7 +53,7 @@ export const BLOG_POSTS = [
       },
       {
         q: 'What is the best way to travel between attractions in Madurai?',
-        a: 'Booking an air-conditioned local sightseeing taxi with Madurai Best Travels is the most convenient way to travel comfortably between temple complexes and city monuments without traffic and parking stress.'
+        a: 'Booking an air-conditioned local sightseeing taxi with MADURAI BEST TAXI TRAVEL is the most convenient way to travel comfortably between temple complexes and city monuments without traffic and parking stress.'
       }
     ]
   },
@@ -64,7 +64,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Madurai to Rameswaram Travel Guide | Road Distance, Cabs & Sightseeing',
     metaDescription: 'Complete travel guide for Madurai to Rameswaram by road. Distance, travel time, Pamban Bridge, Ramanathaswamy Temple timings, and Dhanushkodi tips.',
     category: 'Road Trips',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-01-20',
     readTime: '7 min read',
     heroImage: Rameswaram,
@@ -111,7 +111,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Madurai to Kodaikanal Taxi Booking Guide | Ghat Road Tips & Hill Cabs',
     metaDescription: 'Complete guide for booking a taxi from Madurai to Kodaikanal. Travel time, ghat road hairpin bends, vehicle choices, and best sightseeing viewpoints.',
     category: 'Hill Stations',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-01-25',
     readTime: '6 min read',
     heroImage: Kodaikanal,
@@ -121,7 +121,7 @@ export const BLOG_POSTS = [
       <p>Kodaikanal sits at an altitude of 2,133 meters in the Palani Hills of the Western Ghats. The drive from <strong>Madurai to Kodaikanal is approximately 120 km</strong> and takes around <strong>3.5 hours</strong>. The route heads north through Vadipatti and Batlagundu before beginning the thrilling 45 km ascent up the ghat road through Dum Dum Rock and Silver Cascade Waterfalls.</p>
 
       <h2>Navigating the Ghat Road Safely</h2>
-      <p>The Batlagundu–Kodaikanal ghat section features over 20 hairpin curves, narrow climbing passes, and sudden descents of cool mountain mist. This is why having an experienced, hill-certified chauffeur is essential. At <strong>Madurai Best Travels</strong>, our drivers are trained in:</p>
+      <p>The Batlagundu–Kodaikanal ghat section features over 20 hairpin curves, narrow climbing passes, and sudden descents of cool mountain mist. This is why having an experienced, hill-certified chauffeur is essential. At <strong>MADURAI BEST TAXI TRAVEL</strong>, our drivers are trained in:</p>
       <ul class="list-disc pl-5 space-y-2 mt-3">
         <li>Gentle acceleration and progressive braking to prevent motion sickness.</li>
         <li>Proper horn etiquette and mountain passing safety on narrow bends.</li>
@@ -154,7 +154,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Best Tourist Places Near Madurai | Top Weekend Day Trips & Outstation Cabs',
     metaDescription: 'Discover the top tourist destinations within 200 km of Madurai: Rameswaram, Kodaikanal, Thanjavur, Chettinad, Suruli Falls, and Courtallam.',
     category: 'Travel Tips',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-02-01',
     readTime: '7 min read',
     heroImage: HeroSouthIndia,
@@ -196,7 +196,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Madurai Airport Taxi Booking Guide | IXM Transfers & 24/7 Fixed Cabs',
     metaDescription: 'Everything you need to know about booking an airport taxi at Madurai Airport (IXM). Terminal pickups, fixed rates, flight delay tracking, and vehicle choices.',
     category: 'Travel Tips',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-02-05',
     readTime: '5 min read',
     heroImage: MaduraiAerial,
@@ -233,7 +233,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Madurai Local Sightseeing Guide | 1-Day & 2-Day Temple Tour Itinerary',
     metaDescription: 'Step-by-step local sightseeing guide for Madurai. Optimized 1-day and 2-day itineraries covering Meenakshi Temple, Thirumalai Nayakkar Mahal, and heritage cuisine.',
     category: 'Local Sightseeing',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-02-10',
     readTime: '6 min read',
     heroImage: Thirumalai,
@@ -267,7 +267,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Best Time to Visit Rameswaram | Weather, Months & Pilgrimage Calendar',
     metaDescription: 'Find out the best time to visit Rameswaram. Monthly weather breakdown, temple festival seasons, sea conditions, and road travel tips from Madurai.',
     category: 'Travel Tips',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-02-14',
     readTime: '5 min read',
     heroImage: Rameswaram,
@@ -303,7 +303,7 @@ export const BLOG_POSTS = [
     seoTitle: 'Madurai to Kanyakumari Road Trip Guide | NH44 Route, Halts & Tips',
     metaDescription: 'Detailed road trip itinerary for Madurai to Kanyakumari via NH44. Distance (245 km), travel time, Tirunelveli food halts, and Kanyakumari sightseeing.',
     category: 'Road Trips',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-02-18',
     readTime: '6 min read',
     heroImage: Kanyakumari,
@@ -337,14 +337,14 @@ export const BLOG_POSTS = [
     seoTitle: 'Why Choose Private Taxi for Outstation Travel | Safety, Freedom & Value',
     metaDescription: 'Discover why booking a private outstation taxi from Madurai is superior to trains and buses for South India family holidays, pilgrimages, and hill station tours.',
     category: 'Travel Tips',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-02-22',
     readTime: '5 min read',
     heroImage: HeroSouthIndia,
     summary: 'A practical comparison between private cabs, trains, and public buses for outstation travel in Tamil Nadu and South India: comfort, flexibility, luggage ease, and total cost value.',
     content: `
       <h2>The Outstation Travel Dilemma: Public Transit vs Private Cab</h2>
-      <p>When planning a holiday with elderly parents, energetic children, or bulky baggage across South India, transportation logistics can make or break the journey. Here is why thousands of travelers choose private chauffeur-driven cabs with <strong>Madurai Best Travels</strong>:</p>
+      <p>When planning a holiday with elderly parents, energetic children, or bulky baggage across South India, transportation logistics can make or break the journey. Here is why thousands of travelers choose private chauffeur-driven cabs with <strong>MADURAI BEST TAXI TRAVEL</strong>:</p>
 
       <h2>1. 100% Door-to-Door Convenience</h2>
       <p>No rushing to catch trains at odd hours, no wrestling heavy luggage through crowded platforms, and no haggling with multiple autos to reach your final hotel. A private cab picks you up directly from your doorstep and drops you at your destination’s reception desk.</p>
@@ -373,14 +373,14 @@ export const BLOG_POSTS = [
     seoTitle: 'Family Travel Guide from Madurai | Circuits, Senior & Child Tips',
     metaDescription: 'Comprehensive family travel guide from Madurai. Best South India circuits, senior citizen temple tips, child comfort strategies, and vehicle suggestions.',
     category: 'Family Tours',
-    author: 'Madurai Best Travels Editorial Team',
+    author: 'MADURAI BEST TAXI TRAVEL Editorial Team',
     publishedDate: '2026-02-26',
     readTime: '7 min read',
     heroImage: Thanjavur,
     summary: 'A master guide for planning stress-free family holidays starting from Madurai, featuring child-friendly attractions, accessible temple darshans for grandparents, and luxury vehicles.',
     content: `
       <h2>Planning Multigenerational Family Trips from Madurai</h2>
-      <p>Traveling with three generations — grandparents, working parents, and young kids — is immensely rewarding when planned with thoughtful pacing and the right transportation. At <strong>Madurai Best Travels</strong>, family journeys have been our specialty since 2015.</p>
+      <p>Traveling with three generations — grandparents, working parents, and young kids — is immensely rewarding when planned with thoughtful pacing and the right transportation. At <strong>MADURAI BEST TAXI TRAVEL</strong>, family journeys have been our specialty since 2015.</p>
 
       <h2>Essential Tips for Traveling with Elderly Parents</h2>
       <ul class="list-disc pl-5 space-y-2 mt-4">

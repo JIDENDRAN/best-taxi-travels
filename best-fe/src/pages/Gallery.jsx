@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import Hero from '../assets/opt/thirumalai-wide.webp';
 import G1 from '../assets/opt/gallery-1.webp';
 import G2 from '../assets/opt/gallery-2.webp';
@@ -88,49 +88,50 @@ const Gallery = () => {
     };
   }, [index, close, step]);
 
-  const current = index !== null ? items[index] : null;
-
   return (
     <>
       <PageHero
-        eyebrow="Gallery"
-        title="Our gallery"
-        intro="Explore scenic destinations, historic temples, and iconic attractions across Tamil Nadu and Kerala."
+        eyebrow="Photo Gallery"
+        title="Destinations Across South India"
+        intro="Temples, misty mountain roads, and coastal horizons we drive guests to every day."
         image={Hero}
         crumbs={['Gallery']}
       />
 
-      <section className="py-12 sm:py-16">
+      <section className="py-12 sm:py-16 bg-sand-50">
         <div className="container-x">
-          <div className="flex gap-2 mb-8 overflow-x-auto no-scrollbar" role="tablist" aria-label="Gallery filter">
+          <div className="flex flex-wrap gap-2 mb-10">
             {TABS.map((t) => (
               <button
                 key={t.id}
-                role="tab"
-                aria-selected={tab === t.id}
+                type="button"
                 onClick={() => handleTabChange(t.id)}
-                className={`shrink-0 px-4 py-2 rounded-full text-sm font-semibold border transition-colors cursor-pointer ${tab === t.id ? 'bg-forest-700 text-white border-forest-700' : 'bg-white text-ink-700 border-sand-200 hover:border-forest-700'}`}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold border cursor-pointer transition-all ${
+                  tab === t.id ? 'bg-ink-950 text-gold-300 border-ink-950' : 'bg-white text-ink-700 border-sand-200 hover:border-forest-700'
+                }`}
               >
                 {t.label}
               </button>
             ))}
           </div>
 
-          <div className="columns-2 md:columns-3 lg:columns-4 gap-3 sm:gap-4 [&>*]:mb-3 sm:[&>*]:mb-4">
+          <div className="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
             {items.map((item, i) => (
               <button
-                key={`${tab}-${i}`}
+                key={item.title}
                 type="button"
                 onClick={() => setIndex(i)}
-                style={{ animationDelay: `${Math.min(i * 0.03, 0.4)}s` }}
-                className="anim-fade-up group relative block w-full break-inside-avoid bg-white border border-sand-200 p-2 pb-3 rounded-[14px] shadow-[var(--shadow-soft)] cursor-zoom-in text-left transition-transform hover:-translate-y-1"
-                aria-label={`Open photo: ${item.title}`}
+                className="group relative w-full block rounded-2xl overflow-hidden bg-ink-950 border border-sand-200 break-inside-avoid cursor-pointer text-left"
               >
-                <span className="block overflow-hidden border border-sand-200"><img src={item.src} alt={item.title} loading="lazy" className="w-full h-auto img-zoom" /></span>
-                <span className="block px-1 pt-2">
-                  <span className="block text-xs font-semibold text-ink-500">{item.place}</span>
-                  <span className="block text-sm font-bold text-ink-950 leading-snug line-clamp-2">{item.title}</span>
-                </span>
+                <img src={item.src} alt={item.title} loading="lazy" className="w-full h-auto object-cover group-hover:scale-105 transition-transform duration-500" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-transparent to-transparent opacity-80 group-hover:opacity-100 transition-opacity" />
+                <div className="absolute top-3 right-3 w-8 h-8 rounded-full bg-white/15 backdrop-blur-md text-white grid place-items-center opacity-0 group-hover:opacity-100 transition-opacity">
+                  <ZoomIn className="w-4 h-4" />
+                </div>
+                <div className="absolute bottom-4 left-4 right-4 text-white">
+                  <span className="font-mono text-[10px] uppercase tracking-widest text-gold-300">{item.place}</span>
+                  <p className="font-display font-bold text-sm sm:text-base leading-snug mt-0.5">{item.title}</p>
+                </div>
               </button>
             ))}
           </div>
@@ -138,43 +139,35 @@ const Gallery = () => {
       </section>
 
       <AnimatePresence>
-        {current && (
+        {index !== null && items[index] && (
           <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] bg-ink-950 flex flex-col"
-            role="dialog"
-            aria-modal="true"
-            aria-label={current.title}
+            className="fixed inset-0 z-[100] bg-ink-950/95 backdrop-blur-md flex items-center justify-center p-4"
             onClick={close}
           >
-            <div className="flex items-center justify-between p-4 text-white" onClick={(e) => e.stopPropagation()}>
-              <p className="text-sm text-ink-200">{index + 1} / {items.length}</p>
-              <button onClick={close} className="p-2 rounded-full hover:bg-white/10 cursor-pointer" aria-label="Close"><X className="w-6 h-6" /></button>
+            <button onClick={close} className="absolute top-5 right-5 w-11 h-11 rounded-full bg-white/10 text-white grid place-items-center hover:bg-white/20 cursor-pointer" aria-label="Close">
+              <X className="w-5 h-5" />
+            </button>
+            <button onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-4 sm:left-8 w-11 h-11 rounded-full bg-white/10 text-white grid place-items-center hover:bg-white/20 cursor-pointer" aria-label="Previous">
+              <ChevronLeft className="w-6 h-6" />
+            </button>
+            <div className="max-w-4xl w-full" onClick={(e) => e.stopPropagation()}>
+              <img src={items[index].src} alt={items[index].title} className="w-full max-h-[80vh] object-contain rounded-2xl" />
+              <div className="text-center text-white mt-4">
+                <p className="font-mono text-xs uppercase tracking-widest text-gold-400">{items[index].place}</p>
+                <p className="font-display font-bold text-lg mt-1">{items[index].title}</p>
+              </div>
             </div>
-            <div className="flex-1 min-h-0 flex items-center justify-center px-4 sm:px-16 relative">
-              <motion.img
-                key={current.src}
-                src={current.src}
-                alt={current.title}
-                initial={{ opacity: 0, scale: 0.98 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="max-h-full max-w-full object-contain rounded-[12px]"
-                onClick={(e) => e.stopPropagation()}
-              />
-              <button onClick={(e) => { e.stopPropagation(); step(-1); }} className="absolute left-2 sm:left-4 w-12 h-12 grid place-items-center rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer" aria-label="Previous photo"><ChevronLeft className="w-6 h-6" /></button>
-              <button onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-2 sm:right-4 w-12 h-12 grid place-items-center rounded-full bg-white/15 hover:bg-white/25 text-white cursor-pointer" aria-label="Next photo"><ChevronRight className="w-6 h-6" /></button>
-            </div>
-            <div className="p-4 sm:p-6 text-center text-white" onClick={(e) => e.stopPropagation()}>
-              <p className="text-xs font-bold uppercase tracking-[0.14em] text-gold-300">{current.place}</p>
-              <p className="font-semibold mt-1">{current.title}</p>
-            </div>
+            <button onClick={(e) => { e.stopPropagation(); step(1); }} className="absolute right-4 sm:right-8 w-11 h-11 rounded-full bg-white/10 text-white grid place-items-center hover:bg-white/20 cursor-pointer" aria-label="Next">
+              <ChevronRight className="w-6 h-6" />
+            </button>
           </motion.div>
         )}
       </AnimatePresence>
 
-      <CtaBand title="Make your own memories." />
+      <CtaBand />
     </>
   );
 };
