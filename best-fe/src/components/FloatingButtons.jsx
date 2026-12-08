@@ -14,35 +14,29 @@ const FloatingButtons = () => {
 
   return (
     <>
-      <aside
-        aria-label="Quick booking"
-        className="fixed bottom-6 left-4 sm:bottom-8 sm:left-6 z-40 pointer-events-none"
-      >
+      <aside aria-label="Quick booking" className="fixed bottom-6 left-4 sm:bottom-8 sm:left-6 z-40 pointer-events-none">
         <div className="pointer-events-auto">
           <button
             type="button"
             onClick={() => openBooking()}
-            className="flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-ink-950 hover:bg-forest-800 text-white font-display font-bold text-sm border border-gold-400/50 shadow-[var(--shadow-panel)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
+            className="flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-forest-800 hover:bg-forest-900 text-white font-semibold text-sm border border-gold-300/40 shadow-[var(--shadow-panel)] hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer"
             aria-label="Book Cab Online"
             title="Book Now"
           >
-            <CalendarCheck className="w-5 h-5 text-gold-400" />
-            <span className="tracking-wide">Book Cab</span>
+            <CalendarCheck className="w-5 h-5 text-gold-300" />
+            <span>Book Cab</span>
           </button>
         </div>
       </aside>
 
-      <aside
-        aria-label="Quick contact actions"
-        className="fixed bottom-6 right-4 sm:bottom-8 sm:right-6 z-40 flex flex-col items-end gap-3 pointer-events-none"
-      >
+      <aside aria-label="Quick contact actions" className="fixed bottom-6 right-4 sm:bottom-8 sm:right-6 z-40 flex flex-col items-end gap-3 pointer-events-none">
         <div className="group relative flex items-center pointer-events-auto">
-          <span className="hidden sm:inline-block absolute right-full mr-3 px-3 py-1 bg-ink-950 text-white text-xs font-mono font-semibold rounded-lg shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none">
+          <span className="hidden sm:inline-block absolute right-full mr-3 px-3 py-1 bg-ink-950 text-white text-xs font-semibold rounded-lg shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none">
             Call 24/7
           </span>
           <a
             href={SITE.phoneHref}
-            className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-forest-700 hover:bg-forest-600 text-gold-300 flex items-center justify-center border border-gold-400/30 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
+            className="w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-forest-700 hover:bg-forest-800 text-gold-200 flex items-center justify-center border border-gold-300/30 shadow-lg hover:scale-105 active:scale-95 transition-all duration-200"
             aria-label={`Call us at ${SITE.phoneDisplay}`}
             title="Call 24/7"
           >
@@ -51,7 +45,7 @@ const FloatingButtons = () => {
         </div>
 
         <div className="group relative flex items-center pointer-events-auto">
-          <span className="hidden sm:inline-block absolute right-full mr-3 px-3 py-1 bg-ink-950 text-white text-xs font-mono font-semibold rounded-lg shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none">
+          <span className="hidden sm:inline-block absolute right-full mr-3 px-3 py-1 bg-ink-950 text-white text-xs font-semibold rounded-lg shadow-md whitespace-nowrap opacity-0 group-hover:opacity-100 transition-all duration-200 pointer-events-none">
             WhatsApp
           </span>
           <a

@@ -1,7 +1,7 @@
 import { MapPin, Clock, Car, HeartHandshake, Compass, Landmark, ArrowUpRight, Award, ShieldCheck } from 'lucide-react';
 import Hero from '../assets/opt/madurai-aerial.webp';
-import Team1 from '../assets/opt/traveller-17.webp';
-import Team2 from '../assets/opt/traveller-3.webp';
+import Team1 from '../assets/opt/meenakshi.webp';
+import Team2 from '../assets/opt/rameswaram.webp';
 import { SITE } from '../data/site';
 import { CtaBand, PageHero, Reveal, SectionHeading } from '../components/ui';
 
@@ -62,20 +62,20 @@ const About = () => (
 
         <Reveal className="lg:col-span-6 grid grid-cols-2 gap-4">
           <div className="space-y-4">
-            <img src={Team1} alt="Our driver welcoming a guest at Madurai Airport" className="rounded-3xl w-full h-[280px] sm:h-[360px] object-cover border border-sand-200 shadow-sm" loading="lazy" />
-            <div className="rounded-2xl bg-forest-950 text-white p-5">
-              <Award className="w-6 h-6 text-gold-400 mb-2" />
+            <img src={Team1} alt="Meenakshi Amman Temple in Madurai" className="rounded-t-full rounded-b-2xl w-full h-[280px] sm:h-[360px] object-cover border-4 border-white shadow-sm" loading="lazy" />
+            <div className="rounded-2xl bg-forest-800 text-white p-5">
+              <Award className="w-6 h-6 text-gold-300 mb-2" />
               <p className="font-display font-bold text-xl">10+ Years</p>
-              <p className="text-xs text-forest-100 mt-0.5">Serving Madurai &amp; South India</p>
+              <p className="text-xs text-sand-100 mt-0.5">Serving Madurai &amp; South India</p>
             </div>
           </div>
           <div className="space-y-4 pt-8">
             <div className="rounded-2xl bg-gold-50 border border-gold-200 p-5">
-              <ShieldCheck className="w-6 h-6 text-gold-600 mb-2" />
+              <ShieldCheck className="w-6 h-6 text-forest-700 mb-2" />
               <p className="font-display font-bold text-xl text-ink-950">Verified Drivers</p>
               <p className="text-xs text-ink-600 mt-0.5">Licensed &amp; ghat-certified chauffeurs</p>
             </div>
-            <img src={Team2} alt="Guests ready to begin their tour with us" className="rounded-3xl w-full h-[280px] sm:h-[360px] object-cover border border-sand-200 shadow-sm" loading="lazy" />
+            <img src={Team2} alt="Rameswaram Pamban Sea Bridge" className="rounded-t-full rounded-b-2xl w-full h-[280px] sm:h-[360px] object-cover border-4 border-white shadow-sm" loading="lazy" />
           </div>
         </Reveal>
       </div>

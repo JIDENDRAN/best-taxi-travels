@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, ArrowUpRight, Car, Plane, Clock, Map, Headphones, ShieldCheck, Sparkles,
-  ReceiptText, Star, PhoneCall, CheckCircle2, MapPin, Navigation
+  ArrowRight, ArrowUpRight, Headphones, ShieldCheck, Sparkles,
+  ReceiptText, Star, CheckCircle2, MapPin, Navigation
 } from 'lucide-react';
-import HeroImg from '../assets/opt/madurai-aerial.webp';
+import MeenakshiImg from '../assets/opt/meenakshi.webp';
+import RameswaramImg from '../assets/opt/rameswaram.webp';
 import {
   DESTINATIONS, POPULAR_ROUTES, SERVICE_PILLARS, SITE, whatsappLink,
-  MADURAI_LOCAL_AREAS, LOCAL_COMMON_SEARCHES, TRAVELLER_PHOTOS
+  MADURAI_LOCAL_AREAS, LOCAL_COMMON_SEARCHES
 } from '../data/site';
 import { useCars, usePackages } from '../hooks/useCatalog';
 import { fetchGoogleReviews } from '../utils/googleReviewsService';
@@ -15,13 +16,6 @@ import { PackageCard, VehicleCard } from '../components/cards';
 import { ArrowLink, CtaBand, Reveal, SectionHeading, Skeleton } from '../components/ui';
 
 const PILLAR_ICONS = { clock: Headphones, steering: ShieldCheck, sparkle: Sparkles, receipt: ReceiptText };
-
-const TABS = [
-  { id: 'outstation', label: 'Outstation', icon: Car },
-  { id: 'airport', label: 'Airport', icon: Plane },
-  { id: 'local', label: 'Hourly', icon: Clock },
-  { id: 'package', label: 'Packages', icon: Map },
-];
 
 const todayISO = () => {
   const d = new Date();
@@ -36,64 +30,23 @@ const formatDate = (iso) => {
   return new Date(y, m - 1, d).toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
 };
 
-const formatTime = (t) => {
-  if (!t) return '';
-  const [h, m] = t.split(':').map(Number);
-  if (isNaN(h) || isNaN(m)) return t;
-  const d = new Date();
-  d.setHours(h, m);
-  return d.toLocaleTimeString('en-IN', { hour: 'numeric', minute: '2-digit' });
-};
-
-/* ── Vertical Interactive Trip Planner Card ───────────────────── */
-function BookingPlannerCard() {
-  const { data: cars } = useCars();
-  const { data: packages } = usePackages();
-  const [tab, setTab] = useState('outstation');
-  const [way, setWay] = useState('oneway');
-  const [q, setQ] = useState({
-    fromLocation: 'Madurai',
-    toLocation: '',
-    packageType: 'Custom Trip',
-    date: '',
-    time: '',
-    vehicle: 'Select Vehicle',
-  });
+/* ── Horizontal Floating Search Pill Bar (matches reference) ─── */
+function HeroSearchBar() {
+  const [q, setQ] = useState({ fromLocation: 'Madurai', toLocation: 'Rameswaram', date: '' });
   const set = (k) => (e) => setQ((s) => ({ ...s, [k]: e.target.value }));
-
-  const chooseTab = (id) => {
-    setTab(id);
-    if (id === 'airport' && !q.toLocation) setQ((s) => ({ ...s, toLocation: 'Madurai Airport (IXM)' }));
-  };
 
   const submit = (e) => {
     e.preventDefault();
-    const pkg = packages.find((p) => p.name === q.packageType);
-    const destination = tab === 'package' ? (pkg?.location || pkg?.name || q.packageType) : q.toLocation;
-
-    const tripTypeLabel =
-      tab === 'outstation'
-        ? `Outstation (${way === 'roundtrip' ? 'Round Trip' : 'One Way'})`
-        : tab === 'airport'
-        ? 'Airport Taxi'
-        : tab === 'local'
-        ? 'Hourly Rental / Local'
-        : `Tour Package${q.packageType && q.packageType !== 'Custom Trip' ? `: ${q.packageType}` : ''}`;
-
     const lines = [
       '*New Cab Booking Request*',
       '',
-      `*Trip:* ${tripTypeLabel}`,
-      `*From:* ${q.fromLocation || 'Madurai'}`,
-      ...(destination ? [`*To:* ${destination}`] : []),
-      ...(q.date ? [`*Pickup Date:* ${formatDate(q.date)}`] : []),
-      ...(q.time ? [`*Pickup Time:* ${formatTime(q.time)}`] : []),
-      ...(q.vehicle && q.vehicle !== 'Select Vehicle' ? [`*Cab Type:* ${q.vehicle}`] : []),
+      `*Pickup:* ${q.fromLocation || 'Madurai'}`,
+      ...(q.toLocation ? [`*Destination:* ${q.toLocation}`] : []),
+      ...(q.date ? [`*Date:* ${formatDate(q.date)}`] : []),
       '',
       `Booked via ${SITE.name} website.`,
       'Please confirm availability and share fare quote.',
     ];
-
     const url = whatsappLink(lines.join('\n'));
     const win = window.open(url, '_blank');
     if (!win || win.closed || typeof win.closed === 'undefined') {
@@ -104,119 +57,57 @@ function BookingPlannerCard() {
   return (
     <form
       onSubmit={submit}
-      className="bg-white text-ink-900 rounded-3xl p-5 sm:p-7 shadow-[var(--shadow-panel)] border border-white/20"
-      aria-label="Book a cab"
+      className="mt-8 bg-white rounded-2xl p-2.5 shadow-[var(--shadow-panel)] border border-sand-200 grid sm:grid-cols-[1fr_1fr_1fr_auto] gap-2 items-center"
+      aria-label="Search cabs"
     >
-      <div className="flex items-center justify-between gap-2 pb-4 border-b border-sand-200">
-        <div>
-          <p className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-gold-600">Instant Dispatch</p>
-          <h2 className="font-display font-extrabold text-xl text-ink-950">Plan Your Ride</h2>
-        </div>
-        <span className="inline-flex items-center gap-1.5 text-[11px] font-mono font-bold text-forest-700 bg-forest-50 border border-forest-100 px-2.5 py-1 rounded-full">
-          <span className="w-1.5 h-1.5 rounded-full bg-leaf-500 animate-pulse" aria-hidden />
-          24/7 Ready
-        </span>
+      <div className="px-3.5 py-2 sm:border-r border-sand-200">
+        <label htmlFor="hero-from" className="block text-[10px] font-bold uppercase tracking-[0.14em] text-ink-500">
+          Pickup
+        </label>
+        <input
+          id="hero-from"
+          value={q.fromLocation}
+          onChange={set('fromLocation')}
+          placeholder="Madurai"
+          className="w-full bg-transparent outline-none font-semibold text-sm sm:text-base text-ink-950 placeholder:text-ink-400 mt-0.5"
+        />
       </div>
 
-      {/* Mode Tabs */}
-      <div className="grid grid-cols-4 gap-1.5 bg-sand-100 p-1 rounded-2xl mt-4" role="tablist">
-        {TABS.map(({ id, label, icon: Icon }) => (
-          <button
-            key={id}
-            type="button"
-            role="tab"
-            aria-selected={tab === id}
-            onClick={() => chooseTab(id)}
-            className={`flex flex-col sm:flex-row items-center justify-center gap-1.5 py-2 px-2 rounded-xl text-xs font-bold cursor-pointer transition-all ${
-              tab === id ? 'bg-ink-950 text-white shadow-xs' : 'text-ink-600 hover:text-ink-950'
-            }`}
-          >
-            <Icon className={`w-3.5 h-3.5 ${tab === id ? 'text-gold-400' : ''}`} aria-hidden />
-            <span>{label}</span>
-          </button>
-        ))}
+      <div className="px-3.5 py-2 sm:border-r border-sand-200">
+        <label htmlFor="hero-to" className="block text-[10px] font-bold uppercase tracking-[0.14em] text-ink-500">
+          Destination
+        </label>
+        <input
+          id="hero-to"
+          value={q.toLocation}
+          onChange={set('toLocation')}
+          placeholder="Rameswaram"
+          className="w-full bg-transparent outline-none font-semibold text-sm sm:text-base text-ink-950 placeholder:text-ink-400 mt-0.5"
+        />
       </div>
 
-      {tab === 'outstation' && (
-        <div className="flex gap-5 mt-4 text-xs font-bold text-ink-700" role="radiogroup" aria-label="Trip direction">
-          {[['oneway', 'One-Way Drop'], ['roundtrip', 'Round Trip']].map(([id, label]) => (
-            <label key={id} className="flex items-center gap-2 cursor-pointer">
-              <input
-                type="radio"
-                name="way"
-                value={id}
-                checked={way === id}
-                onChange={() => setWay(id)}
-                className="w-4 h-4 accent-[var(--color-forest-700)]"
-              />
-              {label}
-            </label>
-          ))}
-        </div>
-      )}
-
-      <div className="mt-4 space-y-3">
-        <div className="grid sm:grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="bp-from" className="field-label">Pickup City / Area</label>
-            <input id="bp-from" className="field" value={q.fromLocation} onChange={set('fromLocation')} placeholder="e.g. Madurai" autoComplete="off" />
-          </div>
-          <div>
-            {tab === 'package' ? (
-              <>
-                <label htmlFor="bp-pkg" className="field-label">Tour Package</label>
-                <select id="bp-pkg" className="field" value={q.packageType} onChange={set('packageType')}>
-                  <option value="Custom Trip">Custom Trip</option>
-                  {packages.map((p) => <option key={p.id} value={p.name}>{p.name}</option>)}
-                </select>
-              </>
-            ) : (
-              <>
-                <label htmlFor="bp-to" className="field-label">{tab === 'local' ? 'Places to Visit' : 'Drop Destination'}</label>
-                <input
-                  id="bp-to"
-                  className="field"
-                  value={q.toLocation}
-                  onChange={set('toLocation')}
-                  placeholder={tab === 'local' ? 'City sightseeing' : 'e.g. Rameswaram'}
-                  autoComplete="off"
-                />
-              </>
-            )}
-          </div>
-        </div>
-
-        <div className="grid grid-cols-2 gap-3">
-          <div>
-            <label htmlFor="bp-date" className="field-label">Pickup Date</label>
-            <input id="bp-date" type="date" min={todayISO()} className="field" value={q.date} onChange={set('date')} />
-          </div>
-          <div>
-            <label htmlFor="bp-time" className="field-label">Pickup Time</label>
-            <input id="bp-time" type="time" className="field" value={q.time} onChange={set('time')} />
-          </div>
-        </div>
-
-        <div>
-          <label htmlFor="bp-car" className="field-label">Preferred Cab</label>
-          <select id="bp-car" className="field" value={q.vehicle} onChange={set('vehicle')}>
-            <option value="Select Vehicle">Suggest the best vehicle</option>
-            {cars.map((c) => <option key={c.id} value={c.name}>{c.name}</option>)}
-          </select>
-        </div>
+      <div className="px-3.5 py-2">
+        <label htmlFor="hero-date" className="block text-[10px] font-bold uppercase tracking-[0.14em] text-ink-500">
+          Date
+        </label>
+        <input
+          id="hero-date"
+          type="date"
+          min={todayISO()}
+          value={q.date}
+          onChange={set('date')}
+          className="w-full bg-transparent outline-none font-semibold text-sm text-ink-950 mt-0.5"
+        />
       </div>
 
-      <button type="submit" className="btn btn-primary w-full !min-h-12 mt-5 text-base">
-        Get Instant Quote on WhatsApp <ArrowRight className="w-4 h-4" />
+      <button type="submit" className="btn btn-dark !rounded-xl !min-h-12 !px-6 font-bold text-sm">
+        Search Cabs <ArrowRight className="w-4 h-4" />
       </button>
-      <p className="text-[11px] text-ink-500 text-center mt-2.5">
-        Zero advance payment required · Instant confirmation from {SITE.name}
-      </p>
     </form>
   );
 }
 
-/* ── Customer Reviews ─────────────────────────────────────────── */
+/* ── Customer Reviews (text-only verified cards, no client photos) ── */
 const FEATURED_REVIEWS = [
   {
     name: 'Rajesh Kannan & Family',
@@ -289,13 +180,13 @@ function ReviewsGrid() {
           <div className="card p-6 flex flex-col justify-between h-full">
             <div>
               <div className="flex items-center justify-between gap-2 mb-4">
-                <div className="flex text-gold-400" aria-label={`${r.rating} out of 5 stars`}>
+                <div className="flex text-gold-500" aria-label={`${r.rating} out of 5 stars`}>
                   {Array.from({ length: r.rating }).map((_, j) => (
-                    <Star key={j} className="w-4 h-4 fill-gold-400 text-gold-400" aria-hidden />
+                    <Star key={j} className="w-4 h-4 fill-gold-500 text-gold-500" aria-hidden />
                   ))}
                 </div>
                 {r.tag && (
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-sand-100 text-ink-700 border border-sand-200">
+                  <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-gold-50 text-forest-700 border border-gold-200">
                     {r.tag}
                   </span>
                 )}
@@ -325,82 +216,119 @@ function ReviewsGrid() {
 const Home = () => {
   const { data: cars, loading: carsLoading } = useCars();
   const { data: packages, loading: pkgLoading } = usePackages();
-  const [heroPkg, ...restDestinations] = DESTINATIONS;
 
   return (
     <>
-      {/* 1. ASYMMETRIC SPLIT EDITORIAL HERO */}
-      <section className="relative isolate overflow-hidden bg-forest-950 bg-dark-grid text-white py-12 sm:py-16 lg:py-20 border-b border-white/10">
-        <img
-          src={HeroImg}
-          alt=""
-          aria-hidden
-          className="absolute inset-0 -z-10 w-full h-full object-cover opacity-15"
-          fetchPriority="high"
-        />
-        <div className="absolute inset-0 -z-10 bg-gradient-to-br from-forest-950/95 via-forest-950/85 to-ink-950/95" />
-
-        <div className="container-x grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-center">
+      {/* 1. TAMIL HERITAGE WARM CREAM HERO WITH ARCHED TEMPLE FRAMES */}
+      <section className="relative isolate overflow-hidden bg-sand-50 bg-editorial-grid py-12 sm:py-16 lg:py-20">
+        <div className="container-x grid lg:grid-cols-[1.15fr_0.85fr] gap-12 lg:gap-10 items-center">
           <div className="anim-fade-up">
-            <span className="inline-flex items-center gap-2 rounded-full bg-white/8 border border-white/15 px-3.5 py-1.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-gold-300">
-              <span className="w-2 h-2 rounded-full bg-gold-400" aria-hidden />
-              Est. {SITE.since} · Palanganatham, Madurai
-            </span>
+            <p className="eyebrow">The Temple City&apos;s Own Travels</p>
 
-            <h1 className="h-display text-4xl sm:text-5xl lg:text-[3.6rem] mt-5 tracking-tight">
-              Trusted Taxi &amp; Tour Service Across <span className="text-gold-400">South India.</span>
+            <h1 className="h-display text-4xl sm:text-5xl lg:text-[3.85rem] text-ink-950 mt-4 leading-[1.08]">
+              Journeys rooted in <br className="hidden sm:inline" />
+              <em>Tamil tradition.</em>
             </h1>
 
-            <p className="mt-5 text-base sm:text-lg text-forest-100/90 max-w-xl leading-relaxed">
-              Welcome to <strong>{SITE.name}</strong>. Chauffeur-driven sedans, Innova Crysta &amp; Tempo Travellers for Madurai Airport (IXM), temple circuits, and outstation drops.
+            <p className="mt-5 text-base sm:text-lg text-ink-700 max-w-xl leading-relaxed">
+              Pilgrimages, hill-station holidays and airport transfers from Madurai — with courteous local drivers and an honest fare at <strong>{SITE.name}</strong>.
             </p>
 
-            <div className="flex flex-wrap gap-3 mt-7">
-              <a href={SITE.phoneHref} className="btn btn-primary">
-                <PhoneCall className="w-4 h-4" /> Call {SITE.phoneDisplay}
-              </a>
-              <Link to="/vehicles" className="btn btn-ghost-light">
-                Explore Fleet <ArrowRight className="w-4 h-4 text-gold-300" />
-              </Link>
+            <div className="flex flex-wrap gap-2.5 mt-6">
+              {[`Since ${SITE.since}`, 'Temple circuits', 'AC Innova & Tempo'].map((pill) => (
+                <span
+                  key={pill}
+                  className="inline-flex items-center rounded-full bg-gold-100/90 border border-gold-300/60 px-4 py-1.5 text-xs font-semibold text-ink-800"
+                >
+                  {pill}
+                </span>
+              ))}
             </div>
 
-            <dl className="grid grid-cols-3 gap-3 sm:gap-4 mt-10 pt-8 border-t border-white/10 max-w-lg">
-              {[
-                { v: '24/7', l: 'Live Dispatch' },
-                { v: 'IXM', l: 'Airport Pickup' },
-                { v: 'TN & KL', l: 'All Routes' },
-              ].map((s) => (
-                <div key={s.l}>
-                  <dt className="font-mono text-xl sm:text-2xl font-bold text-gold-300">{s.v}</dt>
-                  <dd className="text-xs text-ink-300 mt-0.5">{s.l}</dd>
-                </div>
-              ))}
-            </dl>
+            <HeroSearchBar />
           </div>
 
-          <div className="anim-fade-up anim-delay-1">
-            <BookingPlannerCard />
+          {/* Right Arched Temple Photo Collage */}
+          <div className="relative flex justify-center lg:justify-end anim-fade-up anim-delay-1">
+            <div className="relative w-full max-w-[420px] sm:max-w-[460px] pb-8 pl-6 sm:pl-12">
+              {/* Large Main Arch */}
+              <div className="rounded-t-full rounded-b-2xl overflow-hidden border-[6px] border-white shadow-[var(--shadow-panel)] aspect-[4/5] bg-sand-100">
+                <img
+                  src={MeenakshiImg}
+                  alt="Meenakshi Amman Temple Gopuram in Madurai"
+                  className="w-full h-full object-cover"
+                  fetchPriority="high"
+                />
+              </div>
+
+              {/* Smaller Overlapping Arch */}
+              <div className="absolute left-0 bottom-0 w-[44%] rounded-t-full rounded-b-2xl overflow-hidden border-[5px] border-white shadow-[var(--shadow-lift)] aspect-[4/5] bg-sand-100">
+                <img
+                  src={RameswaramImg}
+                  alt="Rameswaram Pamban Sea Bridge"
+                  className="w-full h-full object-cover"
+                />
+              </div>
+
+              {/* Circular Gold Seal Badge */}
+              <div className="absolute top-6 left-2 sm:left-6 w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-gold-500 text-white border-2 border-dashed border-white/85 shadow-lg flex flex-col items-center justify-center text-center leading-tight p-2">
+                <span className="font-display italic text-sm font-bold">Blessed</span>
+                <span className="font-display text-sm font-bold">Journeys</span>
+                <span className="text-[11px] font-bold tracking-wider mt-0.5">24/7</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* 2. NUMBERED SERVICE ARCHITECTURE */}
-      <section className="py-14 sm:py-20 bg-sand-50 bg-editorial-grid border-b border-sand-200">
+      {/* 2. SACRED & SCENIC CIRCUITS (4-Column Scenic Row) */}
+      <section className="py-12 sm:py-16 bg-sand-50">
+        <div className="container-x">
+          <SectionHeading
+            title="Sacred & scenic circuits"
+            action={<ArrowLink to="/packages">View All Circuits</ArrowLink>}
+          />
+          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+            {DESTINATIONS.slice(0, 8).map((d) => (
+              <Link
+                key={d.name}
+                to={`/packages?q=${encodeURIComponent(d.query)}`}
+                className="group relative rounded-2xl overflow-hidden aspect-[4/3] bg-ink-950 border border-sand-200 shadow-sm"
+              >
+                <img src={d.image} alt={d.name} className="img-zoom w-full h-full object-cover opacity-90" loading="lazy" />
+                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/85 via-ink-950/20 to-transparent" />
+                <div className="absolute bottom-3.5 left-4 right-4 text-white flex items-end justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest text-gold-300">{d.region}</span>
+                    <h3 className="font-display font-bold text-lg sm:text-xl leading-tight">{d.name}</h3>
+                  </div>
+                  <span className="w-7 h-7 rounded-full bg-white/15 backdrop-blur-xs grid place-items-center group-hover:bg-forest-600 transition-colors">
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 3. NUMBERED SERVICE ARCHITECTURE */}
+      <section className="py-14 sm:py-20 bg-white border-y border-sand-200">
         <div className="container-x">
           <SectionHeading
             eyebrow="Why travel with us"
-            title="Built around punctuality & clear fares"
-            intro="No aggregator surge pricing or last-minute cancellations. Direct dispatch from our Madurai office."
+            title="Hospitality shaped by Madurai"
+            intro="No aggregator surge pricing or last-minute cancellations. Direct dispatch from our Palanganatham office."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SERVICE_PILLARS.map((p, idx) => {
               const Icon = PILLAR_ICONS[p.icon] || ShieldCheck;
               return (
                 <Reveal key={p.title} delay={idx * 0.05}>
-                  <div className="card p-6 h-full flex flex-col justify-between border-t-4 border-t-forest-700">
+                  <div className="rounded-2xl bg-sand-50 border border-sand-200 p-6 h-full flex flex-col justify-between border-t-4 border-t-forest-700">
                     <div>
                       <div className="flex items-center justify-between mb-5">
-                        <span className="font-mono text-2xl font-bold text-gold-500">0{idx + 1}</span>
+                        <span className="font-display text-2xl font-bold text-gold-600">0{idx + 1}</span>
                         <span className="w-11 h-11 rounded-2xl bg-forest-50 border border-forest-100 text-forest-700 grid place-items-center">
                           <Icon className="w-5 h-5" aria-hidden />
                         </span>
@@ -416,61 +344,8 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 3. BENTO-GRID DESTINATIONS */}
-      <section className="py-16 sm:py-20 bg-white">
-        <div className="container-x">
-          <SectionHeading
-            eyebrow="Destinations"
-            title="Where we take you from Madurai"
-            intro="Temple towns, misty Western Ghats hill stations, and Kerala backwaters."
-            action={<ArrowLink to="/packages">All Tour Packages</ArrowLink>}
-          />
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 auto-rows-[220px]">
-            {heroPkg && (
-              <Link
-                to={`/packages?q=${encodeURIComponent(heroPkg.query)}`}
-                className="group relative sm:col-span-2 lg:row-span-2 rounded-3xl overflow-hidden bg-ink-950 border border-sand-200"
-              >
-                <img src={heroPkg.image} alt={heroPkg.name} className="img-zoom w-full h-full object-cover opacity-85" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/25 to-transparent" />
-                <div className="absolute top-4 left-4">
-                  <span className="font-mono text-[10px] font-bold uppercase tracking-widest bg-gold-500 text-white px-3 py-1 rounded-full">
-                    Featured Hub · {heroPkg.region}
-                  </span>
-                </div>
-                <div className="absolute bottom-6 left-6 right-6 text-white">
-                  <h3 className="h-display text-3xl sm:text-4xl">{heroPkg.name}</h3>
-                  <p className="text-sand-200 mt-1.5 text-sm sm:text-base">{heroPkg.note}</p>
-                </div>
-              </Link>
-            )}
-
-            {restDestinations.slice(0, 6).map((d) => (
-              <Link
-                key={d.name}
-                to={`/packages?q=${encodeURIComponent(d.query)}`}
-                className="group relative rounded-2xl overflow-hidden bg-ink-950 border border-sand-200"
-              >
-                <img src={d.image} alt={d.name} className="img-zoom w-full h-full object-cover opacity-85" loading="lazy" />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-950/90 via-ink-950/20 to-transparent" />
-                <div className="absolute bottom-4 left-4 right-4 text-white flex items-end justify-between gap-2">
-                  <div>
-                    <span className="font-mono text-[10px] uppercase tracking-wider text-gold-300">{d.region}</span>
-                    <h3 className="font-display font-bold text-xl leading-tight">{d.name}</h3>
-                  </div>
-                  <span className="w-8 h-8 rounded-full bg-white/15 backdrop-blur-xs grid place-items-center group-hover:bg-gold-500 transition-colors">
-                    <ArrowUpRight className="w-4 h-4" />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
-        </div>
-      </section>
-
       {/* 4. CURATED TOUR PACKAGES */}
-      <section className="py-16 sm:py-20 bg-sand-50 border-y border-sand-200">
+      <section className="py-16 sm:py-20 bg-sand-50">
         <div className="container-x">
           <SectionHeading
             eyebrow="Tour Packages"
@@ -494,15 +369,15 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 5. DARK OBSIDIAN FLEET SPOTLIGHT */}
+      {/* 5. DEEP TERRACOTTA FLEET SPOTLIGHT */}
       <section className="py-16 sm:py-20 bg-forest-950 bg-dark-grid text-white">
         <div className="container-x">
           <SectionHeading
             light
             eyebrow="Our Fleet"
-            title="Clean, AC vehicles for every group size"
+            title="Clean, AC vehicles for every group"
             intro="From Swift Dzire & Toyota Etios sedans to 7-seater Innova Crysta & 20-seater Tempo Travellers."
-            action={<Link to="/vehicles" className="btn btn-primary">View Full Fleet <ArrowRight className="w-4 h-4" /></Link>}
+            action={<Link to="/vehicles" className="btn bg-white text-forest-800 hover:bg-gold-100 font-bold">View Full Fleet <ArrowRight className="w-4 h-4" /></Link>}
           />
           {carsLoading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -534,13 +409,13 @@ const Home = () => {
                 <Link
                   key={r.path}
                   to={r.path}
-                  className="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-sand-50 border border-sand-200 hover:border-forest-700 hover:bg-white transition-all"
+                  className="group flex items-center justify-between gap-3 p-4 rounded-2xl bg-sand-50 border border-sand-200 hover:border-forest-600 hover:bg-white transition-all"
                 >
                   <div>
                     <h3 className="font-display font-bold text-sm text-ink-950 group-hover:text-forest-700">{r.label}</h3>
-                    <p className="font-mono text-[11px] text-ink-500 mt-0.5">{r.detail}</p>
+                    <p className="text-[11px] text-ink-500 mt-0.5">{r.detail}</p>
                   </div>
-                  <Navigation className="w-4 h-4 text-gold-600 shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden />
+                  <Navigation className="w-4 h-4 text-forest-600 shrink-0 group-hover:translate-x-0.5 transition-transform" aria-hidden />
                 </Link>
               ))}
             </div>
@@ -553,13 +428,13 @@ const Home = () => {
             <div className="flex flex-wrap gap-2 mt-5">
               {MADURAI_LOCAL_AREAS.slice(0, 18).map((area) => (
                 <span key={area} className="inline-flex items-center gap-1 text-xs font-medium bg-white border border-sand-200 text-ink-800 px-3 py-1.5 rounded-full">
-                  <MapPin className="w-3 h-3 text-gold-500" aria-hidden /> {area}
+                  <MapPin className="w-3 h-3 text-forest-600" aria-hidden /> {area}
                 </span>
               ))}
             </div>
             {LOCAL_COMMON_SEARCHES?.length > 0 && (
               <div className="mt-6 pt-5 border-t border-sand-200">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-3">Popular Searches</p>
+                <p className="text-[11px] font-bold uppercase tracking-wider text-ink-500 mb-3">Popular Searches</p>
                 <div className="flex flex-wrap gap-1.5">
                   {LOCAL_COMMON_SEARCHES.slice(0, 8).map((item) => (
                     <Link
@@ -578,13 +453,13 @@ const Home = () => {
         </div>
       </section>
 
-      {/* 7. VERIFIED REVIEWS & TRAVELLER GALLERY */}
+      {/* 7. VERIFIED REVIEWS (No Client Photos) */}
       <section className="py-16 sm:py-20 bg-sand-50 border-t border-sand-200">
         <div className="container-x">
           <SectionHeading
             eyebrow="Traveller Reviews"
             title="Trusted by families & pilgrims"
-            intro="Real feedback from guests who travelled across Tamil Nadu and Kerala with MADURAI BEST TAXI TRAVEL."
+            intro={`Verified feedback from guests who travelled across Tamil Nadu and Kerala with ${SITE.name}.`}
             action={
               <a href={SITE.googleReviewsUrl} target="_blank" rel="noreferrer" className="btn btn-outline">
                 Google Reviews <ArrowUpRight className="w-4 h-4" />
@@ -592,14 +467,6 @@ const Home = () => {
             }
           />
           <ReviewsGrid />
-
-          <div className="mt-12 grid grid-cols-2 sm:grid-cols-5 gap-3">
-            {TRAVELLER_PHOTOS.slice(0, 5).map((photo, idx) => (
-              <div key={idx} className="rounded-2xl overflow-hidden aspect-square border border-sand-200 bg-white">
-                <img src={photo.src} alt={photo.alt} loading="lazy" className="w-full h-full object-cover hover:scale-105 transition-transform duration-500" />
-              </div>
-            ))}
-          </div>
         </div>
       </section>
 
