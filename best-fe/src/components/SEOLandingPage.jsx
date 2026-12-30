@@ -47,7 +47,7 @@ const SEOLandingPage = ({
   routeMeta
 }) => {
   const { openBooking } = useBooking();
-  const pageUrl = `https://www.maduraibesttravels.in${canonicalPath || ''}`;
+  const pageUrl = `https://www.maduraibesttaxitravels.in${canonicalPath || ''}`;
 
   return (
     <>
@@ -75,7 +75,7 @@ const SEOLandingPage = ({
             '@context': 'https://schema.org',
             '@type': 'BreadcrumbList',
             itemListElement: [
-              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.maduraibesttravels.in/' },
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://www.maduraibesttaxitravels.in/' },
               { '@type': 'ListItem', position: 2, name: title, item: pageUrl }
             ]
           })
@@ -95,7 +95,7 @@ const SEOLandingPage = ({
               name: SITE.name,
               telephone: SITE.phoneDisplay,
               email: SITE.email,
-              url: 'https://www.maduraibesttravels.in/',
+              url: 'https://www.maduraibesttaxitravels.in/',
               address: {
                 '@type': 'PostalAddress',
                 streetAddress: '4/55A, Sivagnanam Street, Anuppanadi Cross Road, Chinthamani, Madurai South, Anuppanady',

@@ -262,7 +262,7 @@ async function runPrerender() {
     );
     
     // Replace Canonical Link
-    const canonicalUrl = `https://www.maduraibesttravels.in${url === '/' ? '' : url}`;
+    const canonicalUrl = `https://www.maduraibesttaxitravels.in${url === '/' ? '' : url}`;
     html = html.replace(
       /<link\s+rel="canonical"\s+href=".*?"\s*\/>/,
       `<link rel="canonical" href="${canonicalUrl}" />`

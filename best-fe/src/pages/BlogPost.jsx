@@ -15,21 +15,21 @@ const BlogPost = () => {
   }
 
   const relatedPosts = BLOG_POSTS.filter((p) => p.id !== post.id).slice(0, 3);
-  const articleUrl = `https://www.maduraibesttravels.in/blog/${post.slug}`;
+  const articleUrl = `https://www.maduraibesttaxitravels.in/blog/${post.slug}`;
 
   const blogPostingSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.metaDescription,
-    image: `https://www.maduraibesttravels.in${post.heroImage}`,
+    image: `https://www.maduraibesttaxitravels.in${post.heroImage}`,
     datePublished: post.publishedDate,
     dateModified: post.publishedDate,
-    author: { '@type': 'Organization', name: SITE.name, url: 'https://www.maduraibesttravels.in/' },
+    author: { '@type': 'Organization', name: SITE.name, url: 'https://www.maduraibesttaxitravels.in/' },
     publisher: {
       '@type': 'Organization',
       name: SITE.name,
-      logo: { '@type': 'ImageObject', url: 'https://www.maduraibesttravels.in/logo.jpeg' }
+      logo: { '@type': 'ImageObject', url: 'https://www.maduraibesttaxitravels.in/logo.jpeg' }
     },
     mainEntityOfPage: { '@type': 'WebPage', '@id': articleUrl }
   };
