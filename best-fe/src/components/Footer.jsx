@@ -90,7 +90,7 @@ const Footer = () => {
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
-                <span className="text-sm">Housing Board, Mela Anuppanadi, Madurai - 625009, Tamil Nadu, India.</span>
+                <span className="text-sm">4/55A, Sivagnanam Street, Anuppanadi Cross Road, Chinthamani, Madurai South, Anuppanady, Madurai, Tamil Nadu - 625009.</span>
               </li>
             </ul>
           </div>

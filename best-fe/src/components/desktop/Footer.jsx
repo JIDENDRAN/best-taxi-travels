@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { Phone, Mail, MapPin, MessageCircle, Clock, Camera, ArrowUpRight } from 'lucide-react';
-import Logo from '../../assets/brand_logo.jpg';
+import Logo from '../../assets/brand_logo.png';
 import { NAV_LINKS, POPULAR_ROUTES, SITE } from '../../data/site';
 
 const Footer = () => {
@@ -12,21 +12,19 @@ const Footer = () => {
         <div className="pb-12 mb-12 border-b border-white/10 grid lg:grid-cols-12 gap-8 items-center">
           <div className="lg:col-span-7">
             <Link to="/" className="inline-flex items-center gap-4 group">
-              <div className="bg-white p-1 rounded-full shadow-lg border border-gold-300/60 shrink-0">
-                <img
-                  src={Logo}
-                  alt={SITE.name}
-                  className="h-14 w-14 object-contain rounded-full group-hover:scale-105 transition-transform duration-200"
-                  loading="lazy"
-                />
-              </div>
+              <img
+                src={Logo}
+                alt={SITE.name}
+                className="h-14 sm:h-16 w-auto object-contain rounded-xl border border-gold-300/35 shadow-lg group-hover:scale-105 transition-transform duration-200 shrink-0"
+                loading="lazy"
+              />
               <span className="leading-none">
                 <span className="block font-display font-bold text-2xl sm:text-3xl tracking-tight text-white">MADURAI BEST</span>
                 <span className="block text-xs sm:text-sm font-bold tracking-[0.24em] text-gold-300 mt-1.5">TAXI TRAVEL</span>
               </span>
             </Link>
             <p className="mt-5 text-sm sm:text-base leading-relaxed text-sand-200/80 max-w-xl">
-              Pilgrimages, hill-station holidays, and airport transfers from Palanganatham, Madurai — with courteous local drivers since {SITE.since}.
+              Pilgrimages, hill-station holidays, and airport transfers from Anuppanadi, Madurai — with courteous local drivers since {SITE.since}.
             </p>
           </div>
 

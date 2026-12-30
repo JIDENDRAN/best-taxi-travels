@@ -29,11 +29,16 @@ export const SITE = {
   whatsappNumber: '916380707938',
   whatsappHref: 'https://wa.me/916380707938',
   email: 'maduraibesttaxitravels@gmail.com',
-  addressLines: ['No. 18, Kovalan Nagar Last', 'Muniyandi Street, Palanganatham', 'Madurai, Tamil Nadu 625003'],
+  addressLines: [
+    '4/55A, Sivagnanam Street',
+    'Anuppanadi Cross Road, Chinthamani',
+    'Madurai South, Anuppanady',
+    'Madurai, Tamil Nadu - 625009',
+  ],
   since: 2015,
   googleReviewsUrl: 'https://search.google.com/local/reviews?placeid=ChIJyXG_6UZaADsR0Lq9mO32ZYo',
   instagram: 'https://www.instagram.com/maduraibesttourstravels',
-  mapsUrl: 'https://maps.google.com/?q=Madurai+Best+Tours+and+Travels',
+  mapsUrl: 'https://maps.google.com/?q=4/55A+Sivagnanam+Street+Anuppanadi+Cross+Road+Chinthamani+Madurai+625009',
 };
 
 export const whatsappLink = (text) =>
@@ -120,6 +125,8 @@ export const SERVICE_PILLARS = [
 
 // Local neighborhoods and hubs in Madurai with 24/7 doorstep pickup
 export const MADURAI_LOCAL_AREAS = [
+  'Anuppanadi',
+  'Chinthamani',
   'Palanganatham',
   'Madurai Railway Junction',
   'Madurai Airport (IXM)',

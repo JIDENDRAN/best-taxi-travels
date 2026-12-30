@@ -5,7 +5,7 @@ import { POPULAR_ROUTES, SITE } from '../data/site';
 import { CtaBand, PageHero, Reveal } from './ui';
 
 const TRUST = [
-  `Office at Palanganatham, Madurai — operating since ${SITE.since}`,
+  `Office at Anuppanadi, Madurai — operating since ${SITE.since}`,
   'Drivers experienced on highways, night drives and ghat roads',
   'Clean AC sedans, Innova Crysta & Tempo Travellers',
   'Transparent billing with fare confirmed before departure',
@@ -98,10 +98,10 @@ const SEOLandingPage = ({
               url: 'https://www.maduraibesttravels.in/',
               address: {
                 '@type': 'PostalAddress',
-                streetAddress: SITE.addressLines.join(', '),
+                streetAddress: '4/55A, Sivagnanam Street, Anuppanadi Cross Road, Chinthamani, Madurai South, Anuppanady',
                 addressLocality: 'Madurai',
                 addressRegion: 'Tamil Nadu',
-                postalCode: '625003',
+                postalCode: '625009',
                 addressCountry: 'IN'
               }
             },

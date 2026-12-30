@@ -13,7 +13,7 @@ const VALUES = [
 ];
 
 const MILESTONES = [
-  { year: '2015', title: 'Founded in Palanganatham', desc: 'Started with a dedicated fleet serving Madurai city & Meenakshi temple visitors.' },
+  { year: '2015', title: 'Founded in Madurai', desc: 'Started with a dedicated fleet serving Madurai city & Meenakshi temple visitors.' },
   { year: '2019', title: 'Expanded Across TN & Kerala', desc: 'Added 7-seater Innova Crysta & Tempo Travellers for Rameswaram, Kodaikanal, and Munnar circuits.' },
   { year: '24/7', title: 'MADURAI BEST TAXI TRAVEL', desc: 'Round-the-clock IXM airport transfers, one-way drops, and custom South India family tours.' },
 ];
@@ -38,7 +38,7 @@ const About = () => (
           </h2>
           <div className="mt-6 space-y-4 text-base sm:text-lg text-ink-700 leading-relaxed">
             <p>
-              Headquartered at Palanganatham in Madurai, we are a dedicated travel operator built on punctuality, clean vehicles, and transparent pricing.
+              Headquartered at Anuppanadi, Chinthamani in Madurai, we are a dedicated travel operator built on punctuality, clean vehicles, and transparent pricing.
             </p>
             <p>
               Whether it is an early-morning pickup at Madurai Airport (IXM), a family pilgrimage to Rameswaram and Palani, or a multi-day hill-station retreat to Kodaikanal and Munnar, every journey is personally coordinated by our 24/7 dispatch desk.
@@ -105,7 +105,7 @@ const About = () => (
       <div className="container-x grid md:grid-cols-2 gap-6">
         <a href={SITE.mapsUrl} target="_blank" rel="noreferrer" className="card card-hover p-8 block">
           <MapPin className="w-7 h-7 text-forest-700" aria-hidden />
-          <h3 className="h-display text-2xl text-ink-950 mt-4">Head Office — Palanganatham</h3>
+          <h3 className="h-display text-2xl text-ink-950 mt-4">Head Office — Anuppanadi, Madurai</h3>
           <address className="not-italic text-ink-700 mt-3 leading-relaxed">
             {SITE.addressLines.map((l) => <span key={l} className="block">{l}</span>)}
           </address>

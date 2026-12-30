@@ -318,7 +318,7 @@ const Home = () => {
           <SectionHeading
             eyebrow="Why travel with us"
             title="Hospitality shaped by Madurai"
-            intro="No aggregator surge pricing or last-minute cancellations. Direct dispatch from our Palanganatham office."
+            intro="No aggregator surge pricing or last-minute cancellations. Direct dispatch from our Anuppanadi, Madurai office."
           />
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SERVICE_PILLARS.map((p, idx) => {

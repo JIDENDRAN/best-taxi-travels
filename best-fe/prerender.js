@@ -63,7 +63,7 @@ const routeMetadata = {
     description: 'Looking for reliable taxi service in Madurai? Book Madurai Best Travels for airport transfers, local sightseeing, outstation trips and comfortable cab services.'
   },
   '/about': {
-    title: 'About Us | Madurai Best Travels | Trusted Cab Operator in Palanganatham',
+    title: 'About Us | Madurai Best Travels | Trusted Cab Operator in Madurai',
     description: 'Learn more about Madurai Best Travels, your trusted travel partner in South India since 2015. Offering dependable taxi services, outstation cabs, and custom holiday tours.'
   },
   '/vehicles': {
@@ -80,7 +80,7 @@ const routeMetadata = {
   },
   '/contact': {
     title: 'Contact Us | Madurai Best Travels | 24/7 Cab Booking',
-    description: 'Get in touch with Madurai Best Travels at Palanganatham, Madurai. Contact us 24/7 for booking cabs, tempo travellers, and custom South India tour packages.'
+    description: 'Get in touch with Madurai Best Travels at Anuppanadi, Chinthamani, Madurai. Contact us 24/7 for booking cabs, tempo travellers, and custom South India tour packages.'
   },
   '/privacy-policy': {
     title: 'Privacy Policy | Madurai Best Travels',

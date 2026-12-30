@@ -26,11 +26,11 @@ const AppContent = () => {
   useEffect(() => {
     const routeTitles = {
       '/': 'MADURAI BEST TAXI TRAVEL | Best Taxi Service in Madurai & Outstation Cabs',
-      '/about': 'About Us | MADURAI BEST TAXI TRAVEL | Trusted Cab Operator in Palanganatham',
+      '/about': 'About Us | MADURAI BEST TAXI TRAVEL | Trusted Cab Operator in Madurai',
       '/vehicles': 'Our Fleet - Innova Crysta, Etios & Tempo Travellers | MADURAI BEST TAXI TRAVEL',
       '/packages': 'South India Tour Packages | MADURAI BEST TAXI TRAVEL',
       '/gallery': 'Travel Memories & Fleet Gallery | MADURAI BEST TAXI TRAVEL',
-      '/contact': 'Contact Us 24/7 | MADURAI BEST TAXI TRAVEL | Palanganatham, Madurai',
+      '/contact': 'Contact Us 24/7 | MADURAI BEST TAXI TRAVEL | Anuppanadi, Madurai',
       '/privacy-policy': 'Privacy Policy | MADURAI BEST TAXI TRAVEL',
       '/terms-and-conditions': 'Terms & Conditions | MADURAI BEST TAXI TRAVEL',
       '/blog': 'Travel Guides & Tips | MADURAI BEST TAXI TRAVEL',

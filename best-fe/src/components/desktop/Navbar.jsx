@@ -2,25 +2,23 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Phone, Menu, X, ArrowRight, MessageCircle, ShieldCheck, Clock } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
-import Logo from '../../assets/brand_logo.jpg';
+import Logo from '../../assets/brand_logo.png';
 import { NAV_LINKS, SITE } from '../../data/site';
 import { useBooking } from '../../context/BookingContext';
 
 function Brand({ light = false }) {
   return (
     <Link to="/" className="flex items-center gap-3 shrink-0 group" aria-label={`${SITE.name} — home`}>
-      <div className={`p-0.5 rounded-full border transition-transform duration-200 group-hover:scale-105 ${light ? 'bg-white border-white/30' : 'bg-white border-gold-300 shadow-xs'}`}>
-        <img
-          src={Logo}
-          alt={SITE.name}
-          className="h-10 sm:h-11 w-10 sm:w-11 object-contain rounded-full"
-        />
-      </div>
-      <span className="leading-none">
-        <span className={`block font-display font-bold text-[1.15rem] sm:text-[1.28rem] tracking-tight ${light ? 'text-white' : 'text-ink-950'}`}>
+      <img
+        src={Logo}
+        alt={SITE.name}
+        className={`h-11 sm:h-12 w-auto object-contain rounded-xl transition-transform duration-200 group-hover:scale-105 ${light ? 'ring-1 ring-white/25' : 'shadow-xs ring-1 ring-ink-900/10'}`}
+      />
+      <span className="leading-none hidden xl:inline-block">
+        <span className={`block font-display font-bold text-[1.1rem] tracking-tight ${light ? 'text-white' : 'text-ink-950'}`}>
           MADURAI BEST
         </span>
-        <span className={`block text-[9px] sm:text-[10px] font-bold tracking-[0.22em] mt-1 ${light ? 'text-gold-300' : 'text-ink-500'}`}>
+        <span className={`block text-[9px] font-bold tracking-[0.22em] mt-1 ${light ? 'text-gold-300' : 'text-ink-500'}`}>
           TAXI TRAVEL
         </span>
       </span>
@@ -50,7 +48,7 @@ const Navbar = () => {
       {/* Top Terracotta Dispatch Bar */}
       <div className="bg-forest-800 text-white text-[11px] font-semibold tracking-[0.14em] uppercase">
         <div className="container-x h-9 flex items-center justify-between gap-4">
-          <span className="truncate">VANAKKAM · OPEN 24/7 · PALANGANATHAM, MADURAI</span>
+          <span className="truncate">VANAKKAM · OPEN 24/7 · ANUPPANADI, MADURAI</span>
           <div className="flex items-center gap-5 shrink-0">
             <a href={SITE.whatsappHref} target="_blank" rel="noreferrer" className="hidden sm:inline-flex items-center gap-1.5 text-gold-300 hover:text-white transition-colors">
               WhatsApp Desk
@@ -199,7 +197,7 @@ const Navbar = () => {
                   <a href={SITE.whatsappHref} target="_blank" rel="noreferrer" className="btn btn-whatsapp !text-sm"><MessageCircle className="w-4 h-4" /> WhatsApp</a>
                 </div>
                 <p className="text-xs text-ink-500 text-center pt-1 flex items-center justify-center gap-1.5">
-                  <Clock className="w-3.5 h-3.5 text-forest-600" aria-hidden /> Palanganatham, Madurai · Open 24/7
+                  <Clock className="w-3.5 h-3.5 text-forest-600" aria-hidden /> Anuppanadi, Madurai · Open 24/7
                 </p>
               </div>
             </motion.aside>

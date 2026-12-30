@@ -99,7 +99,7 @@ const Contact = () => {
           {/* Dark Obsidian Dispatch Info Card */}
           <div className="lg:sticky lg:top-28 rounded-3xl bg-ink-950 text-white p-7 sm:p-9 border border-white/10 shadow-[var(--shadow-panel)]">
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-gold-400">Direct Taxi Dispatch</p>
-            <h2 className="h-display text-2xl sm:text-3xl mt-2">Palanganatham Head Office</h2>
+            <h2 className="h-display text-2xl sm:text-3xl mt-2">Anuppanadi Head Office</h2>
             <p className="text-ink-300 mt-3 text-sm leading-relaxed">
               Need an early morning Madurai Airport (IXM) cab, railway station pickup, local temple sightseeing, or outstation tour? Reach our desk anytime.
             </p>
